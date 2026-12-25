@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mech-01",
+    "grade": "senior",
+    "domain": "mechanics",
+    "title": "斜面静止物块平衡",
+    "text": "一个质量为 m = 2 kg 的物块静止在倾角 θ = 30° 的粗糙固定斜面上（g = 10 m/s²）。求支持力 N 和静摩擦力 f。",
+    "expectedAnswers": { "N": 17.32, "f": 10 },
+    "expectedPlugins": ["mech.incline", "mech.block", "mech.force"]
+  },
+  {
+    "id": "mech-02",
+    "grade": "senior",
+    "domain": "mechanics",
+    "title": "粗糙斜面匀加速下滑",
+    "text": "质量为 m 的物块从倾角 θ = 37° 的粗糙斜面由静止下滑，μ = 0.25（sin37°=0.6，cos37°=0.8，g=10 m/s²）。求加速度 a。",
+    "expectedAnswers": { "a": 4 },
+    "expectedPlugins": ["mech.incline", "mech.block", "mech.force"]
+  },
+  {
+    "id": "mech-03",
+    "grade": "senior",
+    "domain": "mechanics",
+    "title": "斜面定滑轮连接体",
+    "text": "倾角 30° 光滑斜面顶端有定滑轮，轻绳连接斜面上 m₁ = 2 kg 的物块 A 和竖直悬挂 m₂ = 3 kg 的物块 B（g = 10 m/s²）。求加速度 a 和绳拉力 T。",
+    "expectedAnswers": { "a": 4, "T": 18 },
+    "expectedPlugins": ["mech.incline", "mech.pulley", "mech.rope"]
+  },
+  {
+    "id": "mech-04",
+    "grade": "junior",
+    "domain": "mechanics",
+    "title": "初中杠杆平衡条件",
+    "text": "轻质水平杠杆支点 O，左端 A 距支点 0.6 m 挂 20 N 重物，右端 B 距支点 0.3 m。为使杠杆水平平衡，B 端竖直向下需施加多大的力 F₂？",
+    "expectedAnswers": { "F_2": 40 },
+    "expectedPlugins": ["mech.lever"]
+  },
+  {
+    "id": "kin-05",
+    "grade": "senior",
+    "domain": "kinematics",
+    "title": "平抛运动时间、射程与落地速度",
+    "text": "从高 h = 20 m 处以初速度 v₀ = 15 m/s 水平抛出小球（g = 10 m/s²）。求飞行时间 t、水平射程 x 和落地速度大小 v。",
+    "expectedAnswers": { "t": 2, "x": 30, "v": 25 },
+    "expectedPlugins": ["kin.trajectory", "kin.velocityVector"]
+  },
+  {
+    "id": "kin-06",
+    "grade": "senior",
+    "domain": "kinematics",
+    "title": "汽车刹车陷阱 v-t 图",
+    "text": "汽车以 v₀ = 12 m/s 匀减速刹车，加速度大小 a = 3 m/s²，求刹车后 5 s 内的位移大小 x。",
+    "expectedAnswers": { "x": 24 },
+    "expectedPlugins": ["kin.graph"]
+  },
+  {
+    "id": "opt-07",
+    "grade": "senior",
+    "domain": "optics",
+    "title": "光的折射定律",
+    "text": "一束光从空气（n₁ = 1）以入射角 60° 射向玻璃（n₂ = √3），求折射角 θ₂。",
+    "expectedAnswers": { "theta_2": 30 },
+    "expectedPlugins": ["opt.rayDiagram"]
+  },
+  {
+    "id": "opt-08",
+    "grade": "junior",
+    "domain": "optics",
+    "title": "凸透镜成像性质判断",
+    "text": "凸透镜焦距 f = 10 cm，蜡烛放在距凸透镜 u = 18 cm 处，求像距范围并判断像的性质。",
+    "expectedAnswers": {},
+    "expectedPlugins": ["opt.lens"]
+  },
+  {
+    "id": "tw-09",
+    "grade": "senior",
+    "domain": "thermal-waves",
+    "title": "横波波速与周期",
+    "text": "一列沿 x 轴正方向传播的简谐横波，波速 v = 4 m/s，波长 λ = 2 m。求周期 T 与频率 f。",
+    "expectedAnswers": { "T": 0.5, "f": 2 },
+    "expectedPlugins": ["tw.waveform"]
+  },
+  {
+    "id": "tw-10",
+    "grade": "senior",
+    "domain": "thermal-waves",
+    "title": "理想气体等温压缩",
+    "text": "气缸内封闭一定质量的理想气体，初始压强 p₁ = 1×10⁵ Pa、体积 V₁ = 4 L，保持温度不变缓慢压缩活塞使体积变为 V₂ = 2 L，求末态压强 p₂。",
+    "expectedAnswers": { "p_2": 200000 },
+    "expectedPlugins": ["tw.cylinderPiston"]
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "id": "waveform-shm-11",
+  "title": "高中物理 · 机械横波图像与同侧法判质点振动方向",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["thermal-waves"],
+    "knowledgePoints": ["机械波", "波长与波速", "同侧法"],
+    "problem": {
+      "text": "一列沿 x 轴正方向传播的简谐横波，波速 v = 4 m/s，某时刻波形如图所示（波长 λ = 2 m）。求：(1) 该波的周期 T；(2) 判断图中质点 P 此刻的振动方向。",
+      "grade": "senior",
+      "scenario": "沿 x 轴正方向传播的简谐横波，波长 2m、波速 4m/s，求周期与质点 P 振动方向",
+      "givens": [
+        { "symbol": "v", "value": 4, "unit": "m/s", "desc": "波速" },
+        { "symbol": "lambda", "value": 2, "unit": "m", "desc": "波长" }
+      ],
+      "unknowns": [{ "symbol": "T", "unit": "s", "desc": "周期" }],
+      "subQuestions": ["求周期 T", "判断质点 P 振动方向"],
+      "domains": ["thermal-waves"],
+      "knowledgePoints": ["横波图像", "波速公式", "同侧法"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "先画出向右传播的简谐横波波形图，[[c1]]波长 λ 等于两米，实线是当前时刻波形，虚线是经过极短时间向右平移后的波形。",
+      "actions": [
+        {
+          "op": "create",
+          "id": "wave",
+          "type": "tw.waveform",
+          "params": {
+            "amplitude": 1.25,
+            "wavelength": 3.0,
+            "direction": "right",
+            "lambdaLabel": "\\lambda=2\\,\\text{m}",
+            "shiftedWave": { "phaseShiftDeg": -28 },
+            "highlightPoint": { "xFrac": 0.36, "label": "P" }
+          },
+          "cue": "c1"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "equation",
+      "say": "第一问求周期：[[e1]]由波速公式 v 等于 λ 除以 T，移项得 T 等于 λ 除以 v，二除以四等于零点五秒！",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "v = \\frac{\\lambda}{T} \\Rightarrow T = \\frac{\\lambda}{v} = \\frac{2}{4} = 0.5\\,\\text{s}", "color": "normal", "cue": "e1" },
+        { "op": "circle", "target": "eq1", "color": "normal", "cue": "e1" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "analyze",
+      "say": "第二问看质点 P 的振动方向：[[a1]]波向右平移到虚线位置时，P 点正上方对应虚线更高，说明 P 正在向上振动！也可以用同侧法：波速向右、振动向上，两个箭头在波形同一侧！",
+      "actions": [
+        { "op": "write", "id": "w2", "region": "derivation", "text": "同侧法 / 微平移法：波向右传 → 质点 P 向上振动", "color": "gravity", "cue": "a1" },
+        { "op": "underline", "target": "w2", "color": "gravity", "cue": "a1" }
+      ]
+    }
+  ]
+}

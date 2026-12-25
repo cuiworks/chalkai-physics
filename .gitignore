@@ -1,0 +1,17 @@
+node_modules
+.next
+dist
+.env
+data/
+out/
+media_assets/
+question_bank/
+*.tsbuildinfo
+.DS_Store
+
+.daily-reports/
+.wrangler/
+apps/web/local-web/
+.env.*
+!.env.example
+!.env.advanced.example

@@ -1,0 +1,116 @@
+{
+  "id": "incline-static-01",
+  "title": "高中物理 · 斜面上静止物块的受力分析",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["受力分析", "正交分解", "共点力平衡"],
+    "problem": {
+      "text": "一个质量为 m = 2 kg 的物块静止在倾角 θ = 30° 的粗糙固定斜面上（g 取 10 m/s²）。求斜面对物块的支持力 N 和静摩擦力 f 的大小。",
+      "grade": "senior",
+      "scenario": "质量为 m 的物块静止在倾角 30° 的固定斜面上",
+      "givens": [
+        { "symbol": "m", "value": 2, "unit": "kg", "desc": "物块质量" },
+        { "symbol": "theta", "value": 30, "unit": "deg", "desc": "斜面倾角" },
+        { "symbol": "g", "value": 10, "unit": "m/s^2", "desc": "重力加速度" }
+      ],
+      "unknowns": [
+        { "symbol": "N", "unit": "N", "desc": "支持力大小" },
+        { "symbol": "f", "unit": "N", "desc": "静摩擦力大小" }
+      ],
+      "subQuestions": ["求支持力 N", "求静摩擦力 f"],
+      "domains": ["mechanics"],
+      "knowledgePoints": ["受力分析", "正交分解", "共点力平衡"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "read",
+      "say": "大家好，我们来看这道经典的斜面平衡题。[[t1]]已知物块质量 m 等于两千克，斜面倾角三十度，物块静止在斜面上。",
+      "actions": [
+        { "op": "write", "id": "known1", "region": "derivation", "text": "已知：m = 2 kg，θ = 30°，静止", "color": "aux", "cue": "t1" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "model",
+      "say": "第一步，先把物理情景画出来。[[c1]]画一个倾角为三十度的固定斜面，[[c2]]再把质量为 m 的物块画在斜面上。",
+      "actions": [
+        { "op": "create", "id": "slope", "type": "mech.incline", "params": { "angleDeg": 30, "length": 6, "angleLabel": "\\theta=30^\\circ" }, "hidden": true },
+        { "op": "create", "id": "box", "type": "mech.block", "params": { "on": "slope", "at": 0.58, "label": "m" }, "hidden": true },
+        { "op": "draw", "target": "slope", "cue": "c1" },
+        { "op": "draw", "target": "box", "cue": "c2" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "analyze",
+      "say": "第二步，对物块做受力分析，按一重二弹三摩擦的顺序。[[g]]首先是竖直向下的重力 mg；[[n]]斜面给物块垂直斜面向上的支持力 N；[[f]]因为物块有向下滑的趋势，所以受到沿斜面向上的静摩擦力 f。",
+      "actions": [
+        { "op": "create", "id": "mg", "type": "mech.force", "params": { "on": "box", "dir": "down", "label": "mg", "kind": "gravity", "length": 2.0 }, "cue": "g" },
+        { "op": "create", "id": "N", "type": "mech.force", "params": { "on": "box", "dir": "slope.normal", "label": "N", "kind": "normal", "length": 1.75 }, "cue": "n" },
+        { "op": "create", "id": "f", "type": "mech.force", "params": { "on": "box", "dir": "slope.up", "label": "f", "kind": "friction", "length": 1.3 }, "cue": "f" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "analyze",
+      "say": "三个力里，支持力和摩擦力本身就互相垂直，所以我们沿斜面和垂直斜面建立直角坐标系，[[d]]把重力 mg 进行正交分解：沿斜面向下的分力是 mg sin θ，垂直斜面向下的分力是 mg cos θ。",
+      "actions": [
+        { "op": "create", "id": "mgD", "type": "mech.forceDecompose", "params": { "force": "mg", "axes": "slope", "labels": ["mg\\sin\\theta", "mg\\cos\\theta"], "angleLabel": "\\theta" }, "cue": "d" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "equation",
+      "say": "因为物块静止，两个方向合力都为零。[[e1]]垂直斜面方向，支持力 N 等于 mg cos θ；[[e2]]沿斜面方向，静摩擦力 f 等于 mg sin θ。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "N = mg\\cos\\theta", "color": "normal", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "f = mg\\sin\\theta", "color": "friction", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s6",
+      "phase": "solve",
+      "say": "代入数值计算：[[v1]]N 等于二乘十乘二分之根号三，得到十倍根号三牛，约十七点三牛；[[v2]]f 等于二乘十乘二分之一，等于十牛。",
+      "actions": [
+        { "op": "write", "id": "sol1", "region": "derivation", "latex": "N = 2 \\times 10 \\times \\frac{\\sqrt{3}}{2} = 10\\sqrt{3}\\,\\text{N} \\approx 17.3\\,\\text{N}", "cue": "v1" },
+        { "op": "write", "id": "sol2", "region": "derivation", "latex": "f = 2 \\times 10 \\times \\frac{1}{2} = 10\\,\\text{N}", "cue": "v2" },
+        { "op": "circle", "target": "sol2", "color": "friction", "cue": "v2" }
+      ]
+    },
+    {
+      "id": "s7",
+      "phase": "checkpoint",
+      "say": "考考你一个小问题：[[q]]如果把斜面倾角 θ 稍微调大一点，物块依然保持静止，那么斜面对物块的静摩擦力 f 会怎么变化呢？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "倾角 θ 增大且物块仍静止时，静摩擦力 f 如何变化？",
+          "choices": ["变大（因为 f = mg sinθ 随 θ 增大而增大）", "变小（因为压力 N 变小了）", "不变（因为重力没变）"],
+          "answer": 0,
+          "explain": "物块仍静止时受的是静摩擦力，不能用 μN 算，而要由平衡方程 f = mg sinθ 判断，θ 增大则 f 增大！"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "phase": "pitfall",
+      "say": "最后记住一个高频易错点：[[p]]静止物体受到的是静摩擦力，一定要用平衡条件来求，千万不要直接套滑动摩擦力公式 μN！",
+      "actions": [
+        { "op": "write", "id": "pit", "region": "derivation", "text": "易错点：静摩擦力由平衡方程求，不可套 f = μN", "color": "gravity", "cue": "p" },
+        { "op": "underline", "target": "pit", "color": "gravity", "cue": "p" }
+      ]
+    }
+  ]
+}

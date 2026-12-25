@@ -1,0 +1,94 @@
+{
+  "id": "incline-slide-02",
+  "title": "高中物理 · 粗糙斜面加速下滑与牛顿第二定律",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["牛顿第二定律", "滑动摩擦力", "斜面动力学"],
+    "problem": {
+      "text": "质量为 m 的物块从倾角 θ = 37° 的粗糙斜面顶端由静止释放，物块与斜面间动摩擦因数 μ = 0.25（sin37°=0.6，cos37°=0.8，g=10 m/s²）。求物块下滑的加速度大小 a。",
+      "grade": "senior",
+      "scenario": "物块从粗糙斜面由静止加速下滑",
+      "givens": [
+        { "symbol": "theta", "value": 37, "unit": "deg", "desc": "斜面倾角" },
+        { "symbol": "mu", "value": 0.25, "desc": "动摩擦因数" },
+        { "symbol": "g", "value": 10, "unit": "m/s^2", "desc": "重力加速度" }
+      ],
+      "unknowns": [{ "symbol": "a", "unit": "m/s^2", "desc": "下滑加速度" }],
+      "subQuestions": ["求物块沿斜面下滑的加速度 a"],
+      "domains": ["mechanics"],
+      "knowledgePoints": ["牛顿第二定律", "滑动摩擦力"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "我们先画出倾角三十七度的斜面，[[c1]]把物块放在斜面高处，[[c2]]它从静止开始沿斜面向下做匀加速直线运动，标出加速度方向 a。[[c3]]",
+      "actions": [
+        { "op": "create", "id": "slope", "type": "mech.incline", "params": { "angleDeg": 37, "length": 6.2, "angleLabel": "\\theta=37^\\circ" }, "hidden": true },
+        { "op": "create", "id": "box", "type": "mech.block", "params": { "on": "slope", "at": 0.74, "label": "m" }, "hidden": true },
+        { "op": "create", "id": "acc", "type": "mech.motionArrow", "params": { "near": "box", "dir": "slope.down", "label": "a", "kind": "acceleration", "offset": 1.1 }, "hidden": true },
+        { "op": "draw", "target": "slope", "cue": "c1" },
+        { "op": "draw", "target": "box", "cue": "c2" },
+        { "op": "draw", "target": "acc", "cue": "c3" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "再看受力情况：[[g]]重力 mg 竖直向下，[[n]]支持力 N 垂直斜面向上，[[f]]因为物块相对斜面向下滑动，受到沿斜面向上的滑动摩擦力 f。",
+      "actions": [
+        { "op": "create", "id": "mg", "type": "mech.force", "params": { "on": "box", "dir": "down", "label": "mg", "kind": "gravity", "length": 1.95 }, "cue": "g" },
+        { "op": "create", "id": "N", "type": "mech.force", "params": { "on": "box", "dir": "slope.normal", "label": "N", "kind": "normal", "length": 1.6 }, "cue": "n" },
+        { "op": "create", "id": "f", "type": "mech.force", "params": { "on": "box", "dir": "slope.up", "label": "f", "kind": "friction", "length": 0.95 }, "cue": "f" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "analyze",
+      "say": "我们动态演示一下物块加速下滑的过程，[[m]]注意在下滑过程中三个力的大小和方向都保持不变。",
+      "actions": [
+        { "op": "animate", "target": "box", "motion": { "kind": "slide", "along": "slope", "v0": 0, "a": 4, "fromAt": 0.74, "toAt": 0.3 }, "duration": 2.4, "cue": "m" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "equation",
+      "say": "把重力沿斜面和垂直斜面正交分解。[[d]]垂直斜面方向没有加速度，[[e1]]所以 N 等于 mg cos θ；[[e2]]滑动摩擦力 f 等于 μN；[[e3]]沿斜面方向列牛顿第二定律：mg sin θ 减去 f 等于 ma。",
+      "actions": [
+        { "op": "create", "id": "mgD", "type": "mech.forceDecompose", "params": { "force": "mg", "axes": "slope", "labels": ["mg\\sin\\theta", "mg\\cos\\theta"], "angleLabel": "\\theta" }, "cue": "d" },
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "N = mg\\cos\\theta", "color": "normal", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "f = \\mu N = \\mu mg\\cos\\theta", "color": "friction", "cue": "e2" },
+        { "op": "write", "id": "eq3", "region": "derivation", "latex": "mg\\sin\\theta - f = ma", "color": "ink", "cue": "e3" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "solve",
+      "say": "两边同时消去质量 m，[[s1]]得到加速度公式 a 等于 g 乘以括号 sin θ 减 μ cos θ。[[s2]]代入数值十乘以零点六减零点二五乘零点八，算得加速度 a 等于四米每二次方秒！",
+      "actions": [
+        { "op": "write", "id": "eq4", "region": "derivation", "latex": "a = g(\\sin\\theta - \\mu\\cos\\theta)", "color": "acceleration", "cue": "s1" },
+        { "op": "write", "id": "eq5", "region": "derivation", "latex": "a = 10 \\times (0.6 - 0.25 \\times 0.8) = 4\\,\\text{m/s}^2", "color": "acceleration", "cue": "s2" },
+        { "op": "circle", "target": "eq5", "color": "acceleration", "cue": "s2" }
+      ]
+    },
+    {
+      "id": "s6",
+      "phase": "summary",
+      "say": "总结一下：[[sum]]沿斜面下滑的加速度表达式 g(sinθ - μcosθ) 与物块质量 m 无关，这是高考非常高频的二级结论！",
+      "actions": [
+        { "op": "highlight", "target": "eq4", "cue": "sum" },
+        { "op": "write", "id": "sum1", "region": "derivation", "text": "结论：粗糙斜面下滑加速度与质量 m 无关", "color": "applied", "cue": "sum" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@chalkaloud/orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@chalkaloud/board-engine": "workspace:*",
+    "@chalkaloud/dsl": "workspace:*",
+    "mathjs": "^14.2.1",
+    "openai": "^4.85.0",
+    "zod": "^3.24.2"
+  }
+}

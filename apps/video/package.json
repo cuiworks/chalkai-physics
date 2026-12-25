@@ -1,0 +1,35 @@
+{
+  "name": "@chalkaloud/video",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Offline MP4 export + batch generation of whiteboard physics lessons (vertical / landscape)",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.1",
+    "@chalkaloud/board-engine": "workspace:*",
+    "@chalkaloud/dsl": "workspace:*",
+    "@chalkaloud/orchestrator": "workspace:*",
+    "@chalkaloud/pack-core": "workspace:*",
+    "@chalkaloud/pack-electricity": "workspace:*",
+    "@chalkaloud/pack-electromagnetism": "workspace:*",
+    "@chalkaloud/pack-kinematics": "workspace:*",
+    "@chalkaloud/pack-mechanics": "workspace:*",
+    "@chalkaloud/pack-optics": "workspace:*",
+    "@chalkaloud/pack-thermal-waves": "workspace:*",
+    "@chalkaloud/server": "workspace:*",
+    "@chalkaloud/volc": "workspace:*",
+    "dotenv": "^16.4.7",
+    "esbuild": "^0.28.2",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "playwright-core": "^1.52.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3"
+  }
+}

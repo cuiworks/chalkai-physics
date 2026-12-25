@@ -1,0 +1,89 @@
+{
+  "id": "lever-junior-05",
+  "title": "初中物理 · 杠杆的平衡条件",
+  "meta": {
+    "grade": "junior",
+    "mode": "problem",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["杠杆", "力臂", "杠杆平衡条件"],
+    "problem": {
+      "text": "一根轻质水平杠杆，支点为 O。左端 A 到支点的距离 OA = 0.6 m，挂一个重 20 N 的物体；右端 B 到支点的距离 OB = 0.3 m。为使杠杆保持水平平衡，需要在 B 端竖直向下施加多大的力 F₂？",
+      "grade": "junior",
+      "scenario": "水平轻质杠杆，左侧挂重物，右侧施加竖直向下的力使杠杆平衡",
+      "givens": [
+        { "symbol": "F_1", "value": 20, "unit": "N", "desc": "左侧阻力" },
+        { "symbol": "L_1", "value": 0.6, "unit": "m", "desc": "左力臂 OA" },
+        { "symbol": "L_2", "value": 0.3, "unit": "m", "desc": "右力臂 OB" }
+      ],
+      "unknowns": [{ "symbol": "F_2", "unit": "N", "desc": "右端竖直向下的力" }],
+      "subQuestions": ["求右端需施加的竖直向下的力 F₂"],
+      "domains": ["mechanics"],
+      "knowledgePoints": ["杠杆平衡条件", "力臂"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "我们先画一根水平轻质杠杆，[[c1]]支点是 O，左端是 A，右端是 B。[[c2]]在左端 A 用细线挂上重二十牛的物体。",
+      "actions": [
+        { "op": "create", "id": "lever", "type": "mech.lever", "params": { "pivot": { "x": 4.2, "y": 2.4 }, "leftLength": 3.2, "rightLength": 1.6, "pivotLabel": "O", "leftLabel": "A", "rightLabel": "B" }, "hidden": true },
+        { "op": "create", "id": "ropeA", "type": "mech.rope", "params": { "from": "lever.leftEnd", "to": { "x": 1.0, "y": 1.5 } }, "hidden": true },
+        { "op": "create", "id": "load", "type": "mech.block", "params": { "hangBelow": "ropeA.end", "width": 0.85, "height": 0.65, "label": "G" }, "hidden": true },
+        { "op": "draw", "target": "lever", "cue": "c1" },
+        { "op": "draw", "target": "ropeA", "cue": "c2" },
+        { "op": "draw", "target": "load", "cue": "c2" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "画杠杆问题，找准两个力和两条力臂就赢了一半！[[f1]]左端向下的拉力 F₁ 等于物重二十牛，[[f2]]右端 B 竖直向下施力 F₂。[[d1]]因为杠杆水平、两个力都竖直，所以力臂正好就是 OA 和 OB 的长度。",
+      "actions": [
+        { "op": "create", "id": "F1", "type": "mech.force", "params": { "on": "lever.leftEnd", "dir": "down", "label": "F_1=20\\,\\text{N}", "kind": "gravity", "length": 1.35 }, "cue": "f1" },
+        { "op": "create", "id": "F2", "type": "mech.force", "params": { "on": "lever.rightEnd", "dir": "down", "label": "F_2", "kind": "applied", "length": 1.8 }, "cue": "f2" },
+        { "op": "create", "id": "dim1", "type": "core.dimension", "params": { "from": "lever.leftEnd", "to": "lever.pivot", "offset": 0.72, "label": "L_1=0.6\\,\\text{m}" }, "cue": "d1" },
+        { "op": "create", "id": "dim2", "type": "core.dimension", "params": { "from": "lever.pivot", "to": "lever.rightEnd", "offset": 0.72, "label": "L_2=0.3\\,\\text{m}" }, "cue": "d1" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "equation",
+      "say": "根据杠杆平衡条件：[[e1]]动力乘动力臂等于阻力乘阻力臂，也就是 F₁ L₁ 等于 F₂ L₂。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "F_1 L_1 = F_2 L_2", "color": "ink", "cue": "e1" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "代入题目数字：[[s1]]F₂ 等于二十牛乘零点六米，再除以零点三米，算出 F₂ 等于四十牛！",
+      "actions": [
+        { "op": "write", "id": "sol", "region": "derivation", "latex": "F_2 = \\frac{F_1 L_1}{L_2} = \\frac{20 \\times 0.6}{0.3} = 40\\,\\text{N}", "color": "applied", "cue": "s1" },
+        { "op": "circle", "target": "sol", "color": "applied", "cue": "s1" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "checkpoint",
+      "say": "小思考：[[q]]这里右边的力臂更短，用的力 F₂ 反而更大，这说明对右端来说它是一个什么杠杆？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "L₂ < L₁ 且 F₂ > F₁，站在右端施力的角度，这是什么杠杆？",
+          "choices": ["费力杠杆（省距离、费力）", "省力杠杆（省力、费距离）", "等臂杠杆"],
+          "answer": 0,
+          "explain": "动力臂 L₂ 小于阻力臂 L₁，动力大于阻力，因此是费力杠杆！"
+        }
+      ]
+    }
+  ]
+}

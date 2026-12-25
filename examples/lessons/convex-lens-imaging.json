@@ -1,0 +1,85 @@
+{
+  "id": "convex-lens-imaging-10",
+  "title": "初中/高中物理 · 凸透镜成像规律与特殊光线作图",
+  "meta": {
+    "grade": "junior",
+    "mode": "problem",
+    "domains": ["optics"],
+    "knowledgePoints": ["凸透镜成像", "三条特殊光线", "实像与虚像"],
+    "problem": {
+      "text": "一凸透镜焦距 f = 10 cm，将一支蜡烛放在距凸透镜 u = 18 cm 处（f < u < 2f）。请通过特殊光线作图确定像的位置，并判断像的性质（倒立/正立、放大/缩小、实像/虚像）。",
+      "grade": "junior",
+      "scenario": "物体放在凸透镜一倍焦距和二倍焦距之间，作图求成像性质",
+      "givens": [
+        { "symbol": "f", "value": 10, "unit": "cm", "desc": "焦距" },
+        { "symbol": "u", "value": 18, "unit": "cm", "desc": "物距" }
+      ],
+      "unknowns": [{ "symbol": "v", "unit": "cm", "desc": "像距与像的性质" }],
+      "subQuestions": ["作图并判断成像性质"],
+      "domains": ["optics"],
+      "knowledgePoints": ["凸透镜成像", "特殊光线"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "read",
+      "say": "先判断物距落在哪个区间：[[r1]]焦距十厘米，二倍焦距是二十厘米，物距十八厘米正好在 f 和 2f 之间！",
+      "actions": [
+        { "op": "write", "id": "w1", "region": "derivation", "latex": "f = 10\\,\\text{cm},\\quad f < u = 18\\,\\text{cm} < 2f", "color": "applied", "cue": "r1" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "model",
+      "say": "我们用两条最好画的特殊光线来作图：[[c1]]第一条红线，平行于主光轴射向透镜，折射后必过右侧焦点 F；第二条绿线，过光心 O 方向不变。两条折射光线在右侧二倍焦距以外真实相交，画出像 A'！",
+      "actions": [
+        {
+          "op": "create",
+          "id": "lens",
+          "type": "opt.lens",
+          "params": {
+            "lensType": "convex",
+            "focalLength": 1.35,
+            "objectDist": 2.43,
+            "objectHeight": 0.95,
+            "showPrincipalRays": true
+          },
+          "cue": "c1"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "solve",
+      "say": "看图就能直接读出像的三个性质：[[s1]]像在主光轴下方是倒立的，比原物更高是放大的，由实际光线汇聚而成所以是实像，这就是投影仪的原理！",
+      "actions": [
+        { "op": "write", "id": "w2", "region": "derivation", "text": "像的性质：倒立、放大、实像（v > 2f）", "color": "electric", "cue": "s1" },
+        { "op": "circle", "target": "w2", "color": "electric", "cue": "s1" },
+        { "op": "write", "id": "w3", "region": "derivation", "text": "生活应用：投影仪 / 幻灯机", "color": "aux", "cue": "s1" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "checkpoint",
+      "say": "考考你：[[q]]如果把蜡烛继续移近，放到一倍焦距以内（u < f），还能在光屏上承接到像吗？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "当 u < f 时，凸透镜成什么像？能否用光屏承接？",
+          "choices": ["正立放大虚像，不能用光屏承接（放大镜原理）", "倒立放大实像，能用光屏承接", "正立缩小虚像"],
+          "answer": 0,
+          "explain": "u < f 时折射光线发散，反向延长线在同侧相交成正立放大虚像，虚像无法呈现在光屏上，必须透过透镜用眼睛看！"
+        }
+      ]
+    }
+  ]
+}

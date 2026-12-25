@@ -1,0 +1,31 @@
+{
+  "defaults": {
+    "grade": "senior",
+    "studentLevel": "standard",
+    "mode": "problem",
+    "theme": "whiteboard"
+  },
+  "items": [
+    {
+      "id": "incline-static-30deg",
+      "grade": "senior",
+      "title": "斜面静止物块受力分析",
+      "coverTitle": "30°斜面静止物块，受力分析3步搞定",
+      "text": "质量为 2kg 的物块静止在倾角为 30° 的粗糙固定斜面上，重力加速度 g 取 10 m/s²，求斜面对物块的支持力和静摩擦力大小。"
+    },
+    {
+      "id": "projectile-20m",
+      "grade": "senior",
+      "title": "平抛运动时间与落地速度",
+      "coverTitle": "平抛运动必考题：射程与落地速度怎么求？",
+      "text": "从离地面高 20m 处以 15 m/s 的初速度水平抛出一小球，不计空气阻力，g 取 10 m/s²。求：(1) 小球在空中运动的时间；(2) 小球的水平射程；(3) 小球落地时的速度大小。"
+    },
+    {
+      "id": "lever-seesaw-junior",
+      "grade": "junior",
+      "title": "杠杆平衡条件求动力",
+      "coverTitle": "中考杠杆必考：画对力臂就能秒杀！",
+      "text": "一根轻质杠杆在水平位置平衡，支点 O 左侧 0.4m 处挂一个重 30N 的物体，在支点右侧 0.6m 处竖直向下施加拉力 F 使杠杆保持水平平衡，求拉力 F 的大小。"
+    }
+  ]
+}

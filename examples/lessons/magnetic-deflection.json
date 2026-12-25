@@ -1,0 +1,95 @@
+{
+  "id": "magnetic-deflection-09",
+  "title": "高中物理 · 带电粒子在匀强磁场中的圆周偏转",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["electromagnetism"],
+    "knowledgePoints": ["洛伦兹力", "左手定则", "带电粒子在磁场中的圆周运动"],
+    "problem": {
+      "text": "一个质量为 m、电荷量为 +q 的粒子（不计重力）以速度 v₀ 垂直左边界水平向右射入磁感应强度为 B、方向垂直纸面向里的匀强磁场中，粒子偏转 90° 后从上边界射出。求轨道半径 R 和粒子在磁场中的运动时间 t。",
+      "grade": "senior",
+      "scenario": "正电荷水平向右垂直射入向里的匀强磁场，向上逆时针偏转 90° 后射出",
+      "givens": [
+        { "symbol": "q", "desc": "正电荷量" },
+        { "symbol": "m", "desc": "粒子质量" },
+        { "symbol": "v_0", "desc": "入射速度" },
+        { "symbol": "B", "desc": "磁感应强度" },
+        { "symbol": "theta", "value": 90, "unit": "deg", "desc": "偏转角" }
+      ],
+      "unknowns": [
+        { "symbol": "R", "desc": "轨道半径" },
+        { "symbol": "t", "desc": "磁场中运动时间" }
+      ],
+      "subQuestions": ["求轨道半径 R", "求运动时间 t"],
+      "domains": ["electromagnetism"],
+      "knowledgePoints": ["洛伦兹力", "左手定则", "轨迹半径与周期"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "先画垂直纸面向里的匀强磁场 B，[[c1]]用叉号阵列表示。正电荷从左边界水平向右射入，用左手定则一比划：四指指向右，掌心迎着磁感线，大拇指向上，所以粒子受向上的洛伦兹力，[[c2]]做逆时针圆弧偏转九十度射出！",
+      "actions": [
+        { "op": "create", "id": "Bfield", "type": "em.uniformField", "params": { "origin": { "x": 0, "y": 0 }, "width": 4.8, "height": 3.8, "kind": "B_in", "label": "B" }, "hidden": true },
+        {
+          "op": "create",
+          "id": "path",
+          "type": "em.particlePath",
+          "params": {
+            "entry": "Bfield.leftMid",
+            "v0Dir": "right",
+            "radius": 1.9,
+            "turn": "ccw",
+            "sweepDeg": 90,
+            "qLabel": "+q",
+            "vLabel": "v_0",
+            "rLabel": "R",
+            "angleLabel": "90^\\circ",
+            "showLorentz": true,
+            "showExitVelocity": true
+          },
+          "hidden": true
+        },
+        { "op": "draw", "target": "Bfield", "cue": "c1" },
+        { "op": "draw", "target": "path", "cue": "c2" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "equation",
+      "say": "因为洛伦兹力始终与速度垂直、不做功，只提供向心力：[[e1]]q v₀ B 等于 m v₀ 方除以 R，[[e2]]立刻解出轨道半径 R 等于 m v₀ 除以 q B！",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "q v_0 B = m \\frac{v_0^2}{R}", "color": "magnetic", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "R = \\frac{m v_0}{q B}", "color": "velocity", "cue": "e2" },
+        { "op": "circle", "target": "eq2", "color": "velocity", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "solve",
+      "say": "第二问求运动时间，先写出匀速圆周运动的周期：[[e3]]T 等于二 π R 除以 v₀，代入 R 消掉速度，得到二 π m 除以 q B。[[e4]]轨迹圆心角是九十度，正好是四分之一周期，所以 t 等于 π m 除以二 q B！",
+      "actions": [
+        { "op": "write", "id": "eq3", "region": "derivation", "latex": "T = \\frac{2\\pi R}{v_0} = \\frac{2\\pi m}{q B}", "cue": "e3" },
+        { "op": "write", "id": "eq4", "region": "derivation", "latex": "t = \\frac{90^\\circ}{360^\\circ} T = \\frac{1}{4} T = \\frac{\\pi m}{2 q B}", "color": "magnetic", "cue": "e4" },
+        { "op": "circle", "target": "eq4", "color": "magnetic", "cue": "e4" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "summary",
+      "say": "记住磁场偏转三步法：[[sum]]左手定圆心，几何找半径和圆心角，再用偏转角除以三百六十度乘周期算时间！",
+      "actions": [
+        { "op": "write", "id": "sum1", "region": "derivation", "text": "三步法：定圆心 → 求半径 R → 由圆心角 θ 求时间 t", "color": "applied", "cue": "sum" }
+      ]
+    }
+  ]
+}

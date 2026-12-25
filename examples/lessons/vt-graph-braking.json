@@ -1,0 +1,98 @@
+{
+  "id": "vt-graph-braking-07",
+  "title": "高中物理 · v-t 图像巧解汽车刹车陷阱题",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["kinematics"],
+    "knowledgePoints": ["v-t图像", "匀减速直线运动", "刹车陷阱"],
+    "problem": {
+      "text": "一辆汽车以初速度 v₀ = 12 m/s 在平直公路上行驶，遇紧急情况刹车，刹车加速度大小为 a = 3 m/s²。求汽车刹车后 5 s 内的位移大小 x。",
+      "grade": "senior",
+      "scenario": "汽车以 12 m/s 匀减速刹车，加速度大小 3 m/s²，求 5 s 内位移",
+      "givens": [
+        { "symbol": "v_0", "value": 12, "unit": "m/s", "desc": "初速度" },
+        { "symbol": "a", "value": 3, "unit": "m/s^2", "desc": "刹车加速度大小" },
+        { "symbol": "t", "value": 5, "unit": "s", "desc": "给定时间" }
+      ],
+      "unknowns": [{ "symbol": "x", "unit": "m", "desc": "5 s 内位移" }],
+      "subQuestions": ["求汽车刹车后 5 s 内的位移大小"],
+      "domains": ["kinematics"],
+      "knowledgePoints": ["v-t图像", "刹车问题", "面积求位移"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "read",
+      "say": "遇到汽车刹车题，第一反应绝不能直接套位移公式！[[t1]]一定要先算清楚：汽车到底几秒就停下来了？",
+      "actions": [
+        { "op": "write", "id": "warn", "region": "derivation", "text": "刹车题第一步：先算停车时间 t₀！", "color": "gravity", "cue": "t1" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "equation",
+      "say": "由速度公式算出停车时间：[[e1]]t₀ 等于 v₀ 除以 a，十二除以三等于四秒！也就是说，汽车在第四秒就已经完全停住了，第五秒全程静止不动。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "t_0 = \\frac{v_0}{a} = \\frac{12}{3} = 4\\,\\text{s} < 5\\,\\text{s}", "color": "acceleration", "cue": "e1" },
+        { "op": "underline", "target": "eq1", "color": "acceleration", "cue": "e1" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "model",
+      "say": "我们把 v-t 图像画出来，一眼就看明白了：[[g1]]从初速度十二米每秒匀减速到第四秒速度归零，之后四到五秒速度一直保持为零。阴影三角形的面积就是总位移！",
+      "actions": [
+        {
+          "op": "create",
+          "id": "vt",
+          "type": "kin.graph",
+          "params": {
+            "kind": "vt",
+            "tMax": 6,
+            "yMin": 0,
+            "yMax": 15,
+            "segments": [
+              { "t0": 0, "y0": 12, "t1": 4, "y1": 0, "color": "normal", "label": "a=-3" },
+              { "t0": 4, "y0": 0, "t1": 5, "y1": 0, "color": "aux" }
+            ],
+            "shadeAreas": [
+              { "t0": 0, "t1": 4, "label": "S = x", "color": "applied" }
+            ],
+            "annotations": [
+              { "t": 0, "y": 12, "yLabel": "12", "dropLines": false },
+              { "t": 4, "y": 0, "tLabel": "4", "dropLines": false, "color": "gravity" },
+              { "t": 5, "y": 0, "tLabel": "5", "dropLines": false, "color": "aux" }
+            ]
+          },
+          "cue": "g1"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "用三角形面积公式直接秒杀：[[s1]]x 等于二分之一底乘高，二分之一乘四乘十二，等于二十四米！",
+      "actions": [
+        { "op": "write", "id": "sol", "region": "derivation", "latex": "x = S_{\\triangle} = \\frac{1}{2} v_0 t_0 = \\frac{1}{2} \\times 12 \\times 4 = 24\\,\\text{m}", "color": "applied", "cue": "s1" },
+        { "op": "circle", "target": "sol", "color": "applied", "cue": "s1" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "pitfall",
+      "say": "千万小心：[[p]]如果直接把 t 等于五秒代进 v₀t 减二分之一 at 方，会算出二十二点五米，这是把汽车当成停下后又倒车了！画 v-t 图就能彻底避开刹车陷阱。",
+      "actions": [
+        { "op": "write", "id": "pit", "region": "derivation", "text": "错解警示：直接代 t=5s 得 22.5m（忽略车不会倒退）", "color": "gravity", "cue": "p" }
+      ]
+    }
+  ]
+}

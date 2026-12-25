@@ -1,0 +1,141 @@
+{
+  "id": "projectile-motion-06",
+  "title": "高中物理 · 平抛运动的分解与落地速度",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["kinematics"],
+    "knowledgePoints": ["平抛运动", "运动的合成与分解", "速度偏角"],
+    "problem": {
+      "text": "从距地面高 h = 20 m 的平台上，以初速度 v₀ = 15 m/s 水平抛出一个小球（不计空气阻力，g = 10 m/s²）。求：(1) 小球在空中运动的时间 t 和水平射程 x；(2) 小球落地时的速度大小 v。",
+      "grade": "senior",
+      "scenario": "小球从 20 m 高处水平抛出，做平抛运动落至水平地面",
+      "givens": [
+        { "symbol": "h", "value": 20, "unit": "m", "desc": "抛出高度" },
+        { "symbol": "v_0", "value": 15, "unit": "m/s", "desc": "水平初速度" },
+        { "symbol": "g", "value": 10, "unit": "m/s^2", "desc": "重力加速度" }
+      ],
+      "unknowns": [
+        { "symbol": "t", "unit": "s", "desc": "飞行时间" },
+        { "symbol": "x", "unit": "m", "desc": "水平射程" },
+        { "symbol": "v", "unit": "m/s", "desc": "落地速度大小" }
+      ],
+      "subQuestions": ["求飞行时间 t 和水平射程 x", "求落地速度大小 v"],
+      "domains": ["kinematics"],
+      "knowledgePoints": ["平抛运动", "运动的分解"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "我们先画出平抛运动的情景：[[c1]]从高 h 等于二十米处以水平初速度 v₀ 抛出，轨迹是一条向下弯曲的抛物线。[[c2]]放上小球，看它怎么飞到地面。",
+      "actions": [
+        {
+          "op": "create",
+          "id": "traj",
+          "type": "kin.trajectory",
+          "params": {
+            "origin": { "x": 0, "y": 20 },
+            "v0": 15,
+            "angleDeg": 0,
+            "g": 10,
+            "groundY": 0,
+            "heightLabel": "h=20\\,\\text{m}",
+            "rangeLabel": "x",
+            "v0Label": "v_0=15\\,\\text{m/s}"
+          },
+          "hidden": true
+        },
+        {
+          "op": "create",
+          "id": "ball",
+          "type": "mech.ball",
+          "params": { "pos": { "x": 0, "y": 4 }, "r": 0.22, "color": "velocity" },
+          "hidden": true
+        },
+        { "op": "draw", "target": "traj", "cue": "c1" },
+        { "op": "draw", "target": "ball", "cue": "c2" },
+        {
+          "op": "animate",
+          "target": "ball",
+          "motion": { "kind": "projectile", "v0": 15, "angleDeg": 0, "g": 10 },
+          "duration": 2.2,
+          "cue": "c2"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "用频闪照相的视角看平抛运动：[[d]]相等时间内，水平方向每格距离完全相等，说明水平方向是匀速直线运动；竖直方向越落越快，是自由落体运动！",
+      "actions": [
+        {
+          "op": "create",
+          "id": "strobe",
+          "type": "kin.strobe",
+          "params": { "on": "traj", "count": 5, "showGuides": true },
+          "cue": "d"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "equation",
+      "say": "先由竖直方向的自由落体求飞行时间：[[e1]]h 等于二分之一 g t 方，代入 h 等于二十、g 等于十，解得 t 等于两秒。[[e2]]再看水平方向匀速，射程 x 等于 v₀ t，等于十五乘二等于三十米。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "h = \\frac{1}{2}gt^2 \\Rightarrow t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2\\times 20}{10}} = 2\\,\\text{s}", "color": "gravity", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "x = v_0 t = 15 \\times 2 = 30\\,\\text{m}", "color": "applied", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "第二问求落地速度大小，我们在落地点把合速度 v 正交分解。[[v]]水平分速度不变，vₓ 等于十五；[[e3]]竖直分速度 v_y 等于 g t 等于二十；[[e4]]勾股定理合成，十五、二十正好配出二十五米每秒！",
+      "actions": [
+        {
+          "op": "create",
+          "id": "vend",
+          "type": "kin.velocityVector",
+          "params": {
+            "at": "traj.end",
+            "vx": 15,
+            "vy": -20,
+            "length": 1.85,
+            "decompose": true,
+            "vLabel": "v",
+            "vxLabel": "v_0=15",
+            "vyLabel": "v_y=20",
+            "angleLabel": "\\theta"
+          },
+          "cue": "v"
+        },
+        { "op": "write", "id": "eq3", "region": "derivation", "latex": "v_y = gt = 10 \\times 2 = 20\\,\\text{m/s}", "color": "gravity", "cue": "e3" },
+        { "op": "write", "id": "eq4", "region": "derivation", "latex": "v = \\sqrt{v_0^2 + v_y^2} = \\sqrt{15^2 + 20^2} = 25\\,\\text{m/s}", "color": "velocity", "cue": "e4" },
+        { "op": "circle", "target": "eq4", "color": "velocity", "cue": "e4" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "checkpoint",
+      "say": "考考你：[[q]]如果保持高度 h 不变，把水平初速度 v₀ 加倍，小球落地时间 t 会怎么变化？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "高度 h 不变、初速度 v₀ 加倍时，平抛飞行时间 t 如何变化？",
+          "choices": ["不变（飞行时间只由高度 h 决定）", "变为原来的 2 倍", "变为原来的一半"],
+          "answer": 0,
+          "explain": "平抛运动的水平与竖直方向相互独立，t = √(2h/g) 仅由抛出高度 h 决定，与初速度 v₀ 无关！"
+        }
+      ]
+    }
+  ]
+}

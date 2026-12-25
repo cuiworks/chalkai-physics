@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-chalkboard: #16262e;
+  --bg-chalkboard-deep: #101c22;
+  --ink-primary: #16262e;
+  --ink-secondary: #526066;
+  --ink-muted: #7b888e;
+  --border-hairline: #dce1e1;
+  --accent-cobalt: #1b4d7e;
+  --accent-cobalt-hover: #143c63;
+  --accent-crimson: #b83b2e;
+  --accent-emerald: #1f6f54;
+  --font-display: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", "Georgia", serif;
+  --font-math: "Noto Serif SC", "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+}
+
+.pt-board-svg {
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.pt-board-svg text,
+.pt-board-svg tspan {
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-academic {
+  font-family: var(--font-display);
+}
+
+.font-math {
+  font-family: var(--font-math);
+}
+
+/* Faint laboratory millimeter-dot backdrop for the hero section */
+.bg-lab-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(22, 38, 46, 0.085) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle chalkboard micro-grid */
+.bg-chalk-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 236, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 236, 240, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes chalkDraw {
+  from {
+    stroke-dashoffset: 360;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-chalk-draw {
+  stroke-dasharray: 360;
+  animation: chalkDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes playerPulse {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chalk-draw {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+.pt-object:hover {
+  filter: drop-shadow(0 0 4px rgba(27, 77, 126, 0.35));
+}
+
+.pt-write:hover {
+  filter: drop-shadow(0 0 3px rgba(27, 77, 126, 0.3));
+}

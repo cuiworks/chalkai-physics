@@ -1,0 +1,101 @@
+[
+  {
+    "id": "elec-01",
+    "grade": "junior",
+    "domain": "electricity",
+    "title": "串联分压与电功率",
+    "text": "电源电压 U = 12 V 保持不变，将定值电阻 R₁ = 4 Ω 和 R₂ = 8 Ω 串联接入电路，闭合开关 S。求：(1) 电路中的电流 I；(2) R₁ 和 R₂ 两端的电压 U₁、U₂；(3) 电阻 R₂ 消耗的电功率 P₂。",
+    "expectedAnswers": { "I": 1, "U_1": 4, "U_2": 8, "P_2": 8 },
+    "expectedPlugins": ["elec.circuit"]
+  },
+  {
+    "id": "elec-02",
+    "grade": "junior",
+    "domain": "electricity",
+    "title": "并联电路与干路电流",
+    "text": "电源电压 U = 6 V 保持不变，电阻 R₁ = 12 Ω 与 R₂ = 6 Ω 并联，干路中串有开关 S 和电流表 A，闭合开关 S。求：(1) 通过 R₁ 和 R₂ 的电流 I₁、I₂；(2) 干路电流表 A 的示数 I；(3) 电路总电阻 R。",
+    "expectedAnswers": { "I_1": 0.5, "I_2": 1.0, "I": 1.5, "R": 4 },
+    "expectedPlugins": ["elec.circuit"]
+  },
+  {
+    "id": "elec-03",
+    "grade": "junior",
+    "domain": "electricity",
+    "title": "滑动变阻器动态范围",
+    "text": "电源电压 U = 9 V 保持不变，定值电阻 R₁ = 10 Ω 与滑动变阻器 R₂（最大阻值 20 Ω）串联，电压表 V 测 R₁ 两端电压，电流表 A 测电路电流。当滑片向右移动使 R₂ 接入阻值从 5 Ω 增大到 20 Ω 时，求电流表和电压表示数的变化范围。",
+    "expectedAnswers": { "I_max": 0.6, "I_min": 0.3, "U1_max": 6, "U1_min": 3 },
+    "expectedPlugins": ["elec.circuit"]
+  },
+  {
+    "id": "elec-04",
+    "grade": "junior",
+    "domain": "electricity",
+    "title": "小灯泡串联分压电阻",
+    "text": "一只标有“6 V 3 W”的小灯泡 L，要接在电压为 9 V 的电源上使其正常发光，需要串联一个多大阻值的定值电阻 R？此时串联电阻 R 消耗的功率是多少？",
+    "expectedAnswers": { "I": 0.5, "R": 6, "P_R": 1.5 },
+    "expectedPlugins": ["elec.circuit"]
+  },
+  {
+    "id": "elec-05",
+    "grade": "senior",
+    "domain": "electricity",
+    "title": "闭合电路欧姆定律混联",
+    "text": "电源电动势 E = 12 V，内阻 r = 1 Ω，外电路将 R₁ = 6 Ω 与 R₂ = 3 Ω 并联后再与定值电阻 R₃ = 3 Ω 串联。闭合开关后，求：(1) 干路总电流 I；(2) 路端电压 U；(3) 通过 R₁ 的电流 I₁。",
+    "expectedAnswers": { "I": 2, "U": 10, "I_1": 0.6667 },
+    "expectedPlugins": ["elec.circuit"]
+  },
+  {
+    "id": "em-06",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "带电粒子在匀强电场中的类平抛偏转",
+    "text": "一质量为 m = 1×10⁻⁶ kg、带电量 q = +2×10⁻⁶ C 的带电粒子（不计重力），以初速度 v₀ = 10 m/s 垂直于电场方向射入场强 E = 100 N/C、方向竖直向下的匀强电场中，电场区域水平宽度 L = 2 m。求：(1) 粒子在电场中的加速度大小 a；(2) 粒子穿出电场时的竖直侧移量 y。",
+    "expectedAnswers": { "a": 200, "y": 4 },
+    "expectedPlugins": ["em.uniformField"]
+  },
+  {
+    "id": "em-07",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "点电荷库仑力与场强",
+    "text": "真空中固定一个带电量 Q = +4×10⁻⁶ C 的点电荷，在距离它 r = 0.2 m 处放入一个检验电荷 q = +1×10⁻⁸ C（静电力常量 k = 9×10⁹ N·m²/C²）。求：(1) 检验电荷所受库仑力 F 的大小和方向；(2) 该处电场强度 E 的大小。",
+    "expectedAnswers": { "F": 0.009, "E": 900000 },
+    "expectedPlugins": ["em.charge"]
+  },
+  {
+    "id": "em-08",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "正电荷在匀强磁场中90度偏转",
+    "text": "一质量 m = 2×10⁻²⁶ kg、电荷量 q = +1.6×10⁻¹⁹ C 的带正电粒子（不计重力），以速度 v₀ = 4×10⁵ m/s 水平向右垂直射入磁感应强度 B = 0.5 T、方向垂直纸面向里的匀强磁场中，偏转 90° 后射出磁场。求：(1) 粒子轨迹半径 R；(2) 粒子在磁场中运动的时间 t。",
+    "expectedAnswers": { "R": 0.1 },
+    "expectedPlugins": ["em.uniformField", "em.particlePath"]
+  },
+  {
+    "id": "em-09",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "负电荷在匀强磁场中60度偏转",
+    "text": "一电子（质量为 m，电荷量为 -e，不计重力）以速度 v₀ 水平向右垂直射入方向垂直纸面向里的匀强磁场 B 中，偏转 60° 后从下边界射出。请画出轨迹并求轨道半径 R 与在磁场中的运动时间 t。",
+    "expectedAnswers": {},
+    "expectedPlugins": ["em.uniformField", "em.particlePath"]
+  },
+  {
+    "id": "em-10",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "电磁感应单棒切割磁感线",
+    "text": "水平放置的两根足够长光滑平行金属导轨间距 L = 0.5 m，左端接有定值电阻 R = 2 Ω，导轨所在空间存在垂直纸面向里的匀强磁场 B = 0.4 T。一根电阻不计的导体棒 ab 放在导轨上，在外力作用下以 v = 10 m/s 的速度向右匀速运动。求：(1) 导体棒产生的感应电动势 E；(2) 通过电阻 R 的电流 I 及方向；(3) 导体棒所受安培力 F_安 的大小和方向。",
+    "expectedAnswers": { "E": 2, "I": 1, "F_amp": 0.2 },
+    "expectedPlugins": ["em.railsRod"]
+  },
+  {
+    "id": "em-11",
+    "grade": "senior",
+    "domain": "electromagnetism",
+    "title": "含内阻导体棒切割与外力功率",
+    "text": "光滑水平平行金属导轨间距 L = 1 m，左端接定值电阻 R = 3 Ω，处于竖直向下的匀强磁场 B = 0.5 T 中。质量 m = 0.2 kg、自身电阻 r = 1 Ω 的导体棒 ab 在恒定水平拉力作用下以 v = 8 m/s 向右匀速运动。求：(1) 感应电流 I；(2) 导体棒 ab 两端的路端电压 U_ab；(3) 外力做功的功率 P。",
+    "expectedAnswers": { "I": 1, "U_ab": 3, "P": 4 },
+    "expectedPlugins": ["em.railsRod"]
+  }
+]

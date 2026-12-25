@@ -1,0 +1,104 @@
+{
+  "id": "circuit-ohm-junior-08",
+  "title": "初中物理 · 并联电路与欧姆定律求干路电流",
+  "meta": {
+    "grade": "junior",
+    "mode": "problem",
+    "domains": ["electricity"],
+    "knowledgePoints": ["并联电路", "欧姆定律", "电流表与电压表"],
+    "problem": {
+      "text": "如图所示，电源电压 U = 6 V 保持不变，定值电阻 R₁ = 10 Ω 与 R₂ = 15 Ω 并联接在电路中，闭合开关 S。求：(1) 通过 R₁ 和 R₂ 的支路电流 I₁、I₂；(2) 干路电流表 A 的示数 I。",
+      "grade": "junior",
+      "scenario": "电源 6 V 给并联的 R1=10Ω 和 R2=15Ω 供电，干路串接开关 S 与电流表 A",
+      "givens": [
+        { "symbol": "U", "value": 6, "unit": "V", "desc": "电源电压" },
+        { "symbol": "R_1", "value": 10, "unit": "Ω", "desc": "支路1电阻" },
+        { "symbol": "R_2", "value": 15, "unit": "Ω", "desc": "支路2电阻" }
+      ],
+      "unknowns": [
+        { "symbol": "I_1", "unit": "A", "desc": "R1 电流" },
+        { "symbol": "I_2", "unit": "A", "desc": "R2 电流" },
+        { "symbol": "I", "unit": "A", "desc": "干路总电流" }
+      ],
+      "subQuestions": ["求支路电流 I₁、I₂", "求干路电流表 A 示数 I"],
+      "domains": ["electricity"],
+      "knowledgePoints": ["并联电路", "欧姆定律"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "我们先按题意画出电路图：[[c1]]电源电压六伏，干路上串联开关 S 和电流表 A，上面两条并联支路分别接 R₁ 和 R₂，再并联一个电压表测两端电压。",
+      "actions": [
+        {
+          "op": "create",
+          "id": "ckt",
+          "type": "elec.circuit",
+          "params": {
+            "sourceLabel": "U=6\\,\\text{V}",
+            "mainBranch": [
+              { "kind": "switch", "label": "S", "closed": true },
+              { "kind": "ammeter", "label": "A" }
+            ],
+            "branches": [
+              { "components": [{ "kind": "resistor", "label": "R_1=10\\,\\Omega" }], "currentLabel": "I_1" },
+              { "components": [{ "kind": "resistor", "label": "R_2=15\\,\\Omega" }], "currentLabel": "I_2" }
+            ],
+            "voltmeter": { "across": "parallelBlock", "label": "V" },
+            "showMainCurrent": "I"
+          },
+          "cue": "c1"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "记住并联电路的两条黄金规律：[[e1]]各支路两端电压相等，都等于电源电压六伏！",
+      "actions": [
+        { "op": "write", "id": "eq0", "region": "derivation", "latex": "U_1 = U_2 = U = 6\\,\\text{V}", "color": "electric", "cue": "e1" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "equation",
+      "say": "分别对两条支路套欧姆定律 I 等于 U 除以 R：[[e1]]I₁ 等于六伏除以十欧，等于零点六安；[[e2]]I₂ 等于六伏除以十五欧，等于零点四安。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "I_1 = \\frac{U}{R_1} = \\frac{6}{10} = 0.6\\,\\text{A}", "color": "normal", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "I_2 = \\frac{U}{R_2} = \\frac{6}{15} = 0.4\\,\\text{A}", "color": "normal", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "最后根据并联电路电流规律，干路电流等于各支路电流之和：[[s1]]I 等于零点六加零点四，正好等于一安！",
+      "actions": [
+        { "op": "write", "id": "sol", "region": "derivation", "latex": "I = I_1 + I_2 = 0.6 + 0.4 = 1.0\\,\\text{A}", "color": "gravity", "cue": "s1" },
+        { "op": "circle", "target": "sol", "color": "gravity", "cue": "s1" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "checkpoint",
+      "say": "小思考：[[q]]如果把支路 R₂ 断开，支路 R₁ 的电流 I₁ 会变大、变小还是不变？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "断开 R₂ 支路后，通过 R₁ 的电流 I₁ 如何变化？",
+          "choices": ["不变（并联各支路互不影响，电压仍是 6 V）", "变大（总电阻变大）", "变小"],
+          "answer": 0,
+          "explain": "并联电路各支路独立工作，电源电压不变且 R₁ 不变，所以 I₁ = U/R₁ 保持 0.6 A 不变，只是干路电流 I 减小了！"
+        }
+      ]
+    }
+  ]
+}

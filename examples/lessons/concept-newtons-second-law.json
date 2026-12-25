@@ -1,0 +1,66 @@
+{
+  "id": "concept-newtons-second-law-12",
+  "title": "高中物理知识点 · 牛顿第二定律（F = ma）",
+  "meta": {
+    "grade": "senior",
+    "mode": "concept",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["牛顿第二定律", "合力与加速度", "瞬时性与矢量性"]
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "read",
+      "say": "今天我们来彻底搞懂力学最核心的桥梁——牛顿第二定律！[[c1]]推一辆空购物车很容易加速，推满载的就很难，这就是力、质量和加速度之间的关系。",
+      "actions": [
+        { "op": "create", "id": "ground", "type": "mech.ground", "params": { "origin": { "x": 0, "y": 0 }, "length": 6.5, "label": "光滑水平面" }, "hidden": true },
+        { "op": "create", "id": "cart", "type": "mech.cart", "params": { "on": "ground", "at": 0.42, "label": "m" }, "hidden": true },
+        { "op": "draw", "target": "ground", "cue": "c1" },
+        { "op": "draw", "target": "cart", "cue": "c1" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "equation",
+      "say": "对小车施加水平合力 F_合，[[f1]]它就立刻获得同方向的加速度 a。[[e1]]核心公式 F_合 等于 m a：加速度与合力成正比，与质量成反比！",
+      "actions": [
+        { "op": "create", "id": "Fnet", "type": "mech.force", "params": { "on": "cart", "dir": "right", "label": "F_{\\text{合}}", "kind": "applied", "length": 1.85 }, "cue": "f1" },
+        { "op": "create", "id": "acc", "type": "mech.motionArrow", "params": { "near": "cart", "dir": "right", "label": "a", "kind": "acceleration", "offset": 1.1 }, "cue": "f1" },
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "F_{\\text{合}} = ma \\quad\\Leftrightarrow\\quad a = \\frac{F_{\\text{合}}}{m}", "color": "applied", "cue": "e1" },
+        { "op": "circle", "target": "eq1", "color": "applied", "cue": "e1" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "summary",
+      "say": "记住它的三个核心性质：[[p1]]矢量性——a 的方向永远与合力同向；[[p2]]瞬时性——合力一变，加速度立刻跟着变；[[p3]]同体性——F、m、a 必须对应同一个研究对象！",
+      "actions": [
+        { "op": "write", "id": "n1", "region": "derivation", "text": "1. 矢量性：a 与 F合 方向严格相同", "color": "normal", "cue": "p1" },
+        { "op": "write", "id": "n2", "region": "derivation", "text": "2. 瞬时性：力变则 a 瞬时变（弹簧不可突变，绳可突变）", "color": "gravity", "cue": "p2" },
+        { "op": "write", "id": "n3", "region": "derivation", "text": "3. 同体性：F、m、a 针对同一物体", "color": "friction", "cue": "p3" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "checkpoint",
+      "say": "考考你：[[q]]物体受到的合力突然减小一半，但方向不变，它的速度会立刻减小吗？",
+      "actions": [
+        {
+          "op": "ask",
+          "cue": "q",
+          "question": "同向合力突然减半，物体的速度如何变化？",
+          "choices": ["继续增大，只是增加得变慢了（加速度减小但仍与速度同向）", "立刻减半", "立刻开始减速"],
+          "answer": 0,
+          "explain": "合力决定加速度 a，不直接决定速度 v！合力减半只是加速度减半，只要 a 与 v 同向，物体仍在加速！"
+        }
+      ]
+    }
+  ]
+}

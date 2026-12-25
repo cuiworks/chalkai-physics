@@ -1,0 +1,93 @@
+{
+  "id": "pulley-connected-03",
+  "title": "高中物理 · 光滑斜面与定滑轮连接体",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["连接体问题", "定滑轮", "整体法与隔离法"],
+    "problem": {
+      "text": "倾角 θ = 30° 的光滑固定斜面顶端装有一轻质光滑定滑轮，轻绳跨过定滑轮连接质量为 m₁ = 2 kg 的物块 A 和悬挂的质量为 m₂ = 3 kg 的物块 B（g = 10 m/s²）。由静止释放后，求系统的加速度 a 和绳子拉力 T。",
+      "grade": "senior",
+      "scenario": "斜面物块 A 通过绕过顶端定滑轮的轻绳与竖直悬挂的物块 B 相连",
+      "givens": [
+        { "symbol": "m_1", "value": 2, "unit": "kg", "desc": "斜面上物块 A 质量" },
+        { "symbol": "m_2", "value": 3, "unit": "kg", "desc": "悬挂物块 B 质量" },
+        { "symbol": "theta", "value": 30, "unit": "deg", "desc": "斜面倾角" },
+        { "symbol": "g", "value": 10, "unit": "m/s^2", "desc": "重力加速度" }
+      ],
+      "unknowns": [
+        { "symbol": "a", "unit": "m/s^2", "desc": "系统加速度" },
+        { "symbol": "T", "unit": "N", "desc": "绳中拉力" }
+      ],
+      "subQuestions": ["求系统加速度 a", "求轻绳拉力 T"],
+      "domains": ["mechanics"],
+      "knowledgePoints": ["连接体", "定滑轮", "牛顿第二定律"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "我们先搭建连接体情景：[[c1]]画一个倾角三十度的光滑斜面，顶端装上定滑轮；[[c2]]斜面上放物块 A，右侧竖直挂着物块 B；[[c3]]用一根轻绳绕过滑轮把 A 和 B 连起来。",
+      "actions": [
+        { "op": "create", "id": "slope", "type": "mech.incline", "params": { "origin": { "x": 0, "y": 0 }, "angleDeg": 30, "length": 5.2, "angleLabel": "30^\\circ" }, "hidden": true },
+        { "op": "create", "id": "pulley", "type": "mech.pulley", "params": { "pos": "slope.top", "offset": { "x": 0.25, "y": 0.3 }, "r": 0.36, "mountTo": "slope.top" }, "hidden": true },
+        { "op": "create", "id": "boxA", "type": "mech.block", "params": { "on": "slope", "at": 0.52, "width": 0.95, "height": 0.65, "label": "A" }, "hidden": true },
+        { "op": "create", "id": "boxB", "type": "mech.block", "params": { "pos": { "x": 5.12, "y": 1.35 }, "width": 0.85, "height": 0.72, "label": "B" }, "hidden": true },
+        { "op": "create", "id": "rope", "type": "mech.rope", "params": { "from": "boxA.right", "to": "boxB.top", "over": "pulley", "wrapSide": "top" }, "hidden": true },
+        { "op": "draw", "target": "slope", "cue": "c1" },
+        { "op": "draw", "target": "pulley", "cue": "c1" },
+        { "op": "draw", "target": "boxA", "cue": "c2" },
+        { "op": "draw", "target": "boxB", "cue": "c2" },
+        { "op": "draw", "target": "rope", "cue": "c3" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "因为轻绳不可伸长，A 沿斜面向上加速，B 竖直向下加速，两者加速度大小相等。[[f1]]先看物块 B：受竖直向下的重力 m₂g 和向上的拉力 T；[[f2]]再看物块 A：沿斜面方向受向上的拉力 T 和重力下滑分力 m₁g sin30°。",
+      "actions": [
+        { "op": "create", "id": "gB", "type": "mech.force", "params": { "on": "boxB", "dir": "down", "label": "m_2 g", "kind": "gravity", "length": 1.55 }, "cue": "f1" },
+        { "op": "create", "id": "tB", "type": "mech.force", "params": { "on": "boxB", "dir": "up", "label": "T", "kind": "tension", "length": 1.15 }, "cue": "f1" },
+        { "op": "create", "id": "tA", "type": "mech.force", "params": { "on": "boxA", "dir": "slope.up", "label": "T", "kind": "tension", "length": 1.25 }, "cue": "f2" },
+        { "op": "create", "id": "gA", "type": "mech.force", "params": { "on": "boxA", "dir": "down", "label": "m_1 g", "kind": "gravity", "length": 1.35 }, "cue": "f2" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "equation",
+      "say": "对 A 和 B 分别用隔离法列牛顿第二定律：[[e1]]对 A，T 减去 m₁g sin30° 等于 m₁a；[[e2]]对 B，m₂g 减去 T 等于 m₂a。",
+      "actions": [
+        { "op": "write", "id": "eqA", "region": "derivation", "latex": "\\text{对 }A:\\quad T - m_1 g\\sin 30^\\circ = m_1 a", "cue": "e1" },
+        { "op": "write", "id": "eqB", "region": "derivation", "latex": "\\text{对 }B:\\quad m_2 g - T = m_2 a", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "把两式相加，内力 T 正好消掉！[[s1]]得到 m₂g 减 m₁g sin30° 等于括号 m₁ 加 m₂ 乘 a。[[s2]]代入数值三十减十除以五，加速度 a 等于四米每二次方秒。[[s3]]再代回 B 的方程，算得绳子拉力 T 等于十八牛！",
+      "actions": [
+        { "op": "write", "id": "eqSum", "region": "derivation", "latex": "a = \\frac{m_2 g - m_1 g\\sin 30^\\circ}{m_1 + m_2} = \\frac{30 - 10}{2 + 3} = 4\\,\\text{m/s}^2", "color": "acceleration", "cue": "s1" },
+        { "op": "highlight", "target": "eqSum", "cue": "s2" },
+        { "op": "write", "id": "eqT", "region": "derivation", "latex": "T = m_2(g - a) = 3 \\times (10 - 4) = 18\\,\\text{N}", "color": "tension", "cue": "s3" },
+        { "op": "circle", "target": "eqT", "color": "tension", "cue": "s3" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "summary",
+      "say": "解题口诀送给你：[[sum]]求加速度用整体法（消去内力 T），求绳子拉力再隔离受力最简单的那个物体！",
+      "actions": [
+        { "op": "write", "id": "tip", "region": "derivation", "text": "口诀：先整体求加速度 a，再隔离求内力 T", "color": "applied", "cue": "sum" }
+      ]
+    }
+  ]
+}

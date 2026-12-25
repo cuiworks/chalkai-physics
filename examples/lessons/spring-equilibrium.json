@@ -1,0 +1,82 @@
+{
+  "id": "spring-equilibrium-04",
+  "title": "高中物理 · 轻质弹簧悬挂物块平衡（胡克定律）",
+  "meta": {
+    "grade": "senior",
+    "mode": "problem",
+    "domains": ["mechanics"],
+    "knowledgePoints": ["胡克定律", "二力平衡", "弹力"],
+    "problem": {
+      "text": "一根劲度系数 k = 200 N/m 的轻质弹簧竖直悬挂在天花板上，下端挂一个质量为 m = 1 kg 的物块并处于静止状态（g = 10 m/s²）。求弹簧的伸长量 Δx。",
+      "grade": "senior",
+      "scenario": "天花板下竖直悬挂轻质弹簧，下端挂物块静止",
+      "givens": [
+        { "symbol": "k", "value": 200, "unit": "N/m", "desc": "劲度系数" },
+        { "symbol": "m", "value": 1, "unit": "kg", "desc": "物块质量" },
+        { "symbol": "g", "value": 10, "unit": "m/s^2", "desc": "重力加速度" }
+      ],
+      "unknowns": [{ "symbol": "Delta x", "unit": "m", "desc": "伸长量" }],
+      "subQuestions": ["求弹簧的伸长量 Δx"],
+      "domains": ["mechanics"],
+      "knowledgePoints": ["胡克定律", "弹力"]
+    }
+  },
+  "board": {
+    "regions": {
+      "title": { "x": 0, "y": 0, "w": 1, "h": 0.085 },
+      "figure": { "x": 0, "y": 0.085, "w": 0.54, "h": 0.915 },
+      "derivation": { "x": 0.54, "y": 0.085, "w": 0.46, "h": 0.915 }
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "phase": "model",
+      "say": "先画情景图：[[c1]]顶部是水平天花板，[[c2]]下面竖直挂一根劲度系数为 k 的轻弹簧，[[c3]]弹簧底端挂着质量为 m 的物块。",
+      "actions": [
+        { "op": "create", "id": "ceil", "type": "mech.ceiling", "params": { "origin": { "x": 0.5, "y": 5.2 }, "length": 4.0 }, "hidden": true },
+        { "op": "create", "id": "spring", "type": "mech.spring", "params": { "from": "ceil.center", "to": { "x": 2.5, "y": 2.5 }, "coils": 8, "amplitude": 0.25, "label": "k" }, "hidden": true },
+        { "op": "create", "id": "box", "type": "mech.block", "params": { "hangBelow": "spring.end", "width": 1.0, "height": 0.85, "label": "m" }, "hidden": true },
+        { "op": "draw", "target": "ceil", "cue": "c1" },
+        { "op": "draw", "target": "spring", "cue": "c2" },
+        { "op": "draw", "target": "box", "cue": "c3" }
+      ]
+    },
+    {
+      "id": "s2",
+      "phase": "analyze",
+      "say": "对物块做受力分析：[[g]]受竖直向下的重力 mg，[[f]]弹簧被拉长，所以给物块一个竖直向上的弹力 F。",
+      "actions": [
+        { "op": "create", "id": "mg", "type": "mech.force", "params": { "on": "box", "dir": "down", "label": "mg", "kind": "gravity", "length": 1.6 }, "cue": "g" },
+        { "op": "create", "id": "Fe", "type": "mech.force", "params": { "on": "box", "dir": "up", "label": "F", "kind": "elastic", "length": 1.6 }, "cue": "f" }
+      ]
+    },
+    {
+      "id": "s3",
+      "phase": "equation",
+      "say": "物块静止，二力平衡：[[e1]]弹力 F 等于重力 mg；[[e2]]再由胡克定律，弹簧弹力 F 等于 k 乘以伸长量 Δx。",
+      "actions": [
+        { "op": "write", "id": "eq1", "region": "derivation", "latex": "F = mg", "cue": "e1" },
+        { "op": "write", "id": "eq2", "region": "derivation", "latex": "F = k\\,\\Delta x", "color": "elastic", "cue": "e2" }
+      ]
+    },
+    {
+      "id": "s4",
+      "phase": "solve",
+      "say": "联立两式解得 [[s1]]Δx 等于 mg 除以 k，代入一乘十除以二百，等于零点零五米，也就是五厘米！",
+      "actions": [
+        { "op": "write", "id": "sol", "region": "derivation", "latex": "\\Delta x = \\frac{mg}{k} = \\frac{1 \\times 10}{200} = 0.05\\,\\text{m} = 5\\,\\text{cm}", "color": "elastic", "cue": "s1" },
+        { "op": "circle", "target": "sol", "color": "elastic", "cue": "s1" }
+      ]
+    },
+    {
+      "id": "s5",
+      "phase": "pitfall",
+      "say": "注意区分：[[p]]胡克定律里的 Δx 是形变量，也就是伸长或压缩的长度，不是弹簧的总长度！",
+      "actions": [
+        { "op": "write", "id": "pit", "region": "derivation", "text": "易错点：Δx 是形变量，不是弹簧总长 L", "color": "gravity", "cue": "p" },
+        { "op": "underline", "target": "pit", "color": "gravity", "cue": "p" }
+      ]
+    }
+  ]
+}
