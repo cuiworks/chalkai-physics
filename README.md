@@ -8,7 +8,7 @@ ChalkAloud is a local-first physics tutor that draws diagrams and explains each 
 
 **第一次使用可以直接看 12 节示范微课。** 无需注册、配置模型或安装数据库。应用只在本机运行，没有托管站点。
 
-![ChalkAloud 斜面受力示范课，左侧分解重力，右侧同步推导支持力和摩擦力，下方显示讲解字幕与进度](assets/chalkaloud-incline.png)
+![ChalkAloud 斜面受力示范课，黑板左侧用彩色粉笔分解重力，右侧同步推导支持力和摩擦力，下方显示讲解字幕与进度](assets/chalkaloud-incline.png)
 
 ## 本地启动
 
