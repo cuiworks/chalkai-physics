@@ -8,7 +8,7 @@
 
 ## 贡献示范课
 
-1. 参考 [斜面受力示例](examples/lessons/incline-static.json) 和 [讲解脚本格式](docs/03-lesson-dsl.md)，在 `examples/lessons/` 增加 JSON。使用唯一的课程 ID，避免使用生成课程保留的 `les_` 前缀。
+1. 参考 [斜面受力示例](examples/lessons/incline-static.json) 和 [讲解脚本定义](packages/dsl/src/types.ts)，在 `examples/lessons/` 增加 JSON。使用唯一的课程 ID，避免使用生成课程保留的 `les_` 前缀。
 2. 在 [网页示范课列表](apps/web/src/lib/sampleLessons.ts) 导入并加入新课，同步更新 [示例测试](examples/lessons/lessons.test.ts) 中的预期数量和 README 中的课数。
 3. 运行 `npm test -- examples/lessons/lessons.test.ts`。再从首页打开示范课，检查受力方向、单位、公式、图形标注和讲稿与板书的同步情况。
 

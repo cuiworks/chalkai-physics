@@ -8,7 +8,7 @@ ChalkAloud is a local-first physics tutor that draws diagrams and explains each 
 
 **第一次使用可以直接看 12 节示范微课。** 无需注册、配置模型或安装数据库。应用只在本机运行，没有托管站点。
 
-![ChalkAloud 斜面受力示范课，左侧分解重力，右侧同步推导支持力和摩擦力，下方显示讲解字幕与进度](docs/images/chalkaloud-incline.png)
+![ChalkAloud 斜面受力示范课，左侧分解重力，右侧同步推导支持力和摩擦力，下方显示讲解字幕与进度](assets/chalkaloud-incline.png)
 
 ## 本地启动
 
@@ -44,7 +44,7 @@ ChalkAloud is a local-first physics tutor that draws diagrams and explains each 
 
 - 浏览器没有自动打开时，复制启动窗口中的地址。无图形环境可运行 `npm start -- --no-open`。
 - 运行 `npm run doctor` 检查运行环境和示范课。依赖下载中断后可以重新启动。切换分支或修改前端环境配置后可执行 `npm run build:local` 强制重建。
-- 导出 PDF 需要本机可用的 Chrome 或 Chromium，必要时通过 `CHROMIUM_EXECUTABLE_PATH` 指定可执行文件。精简 Docker 镜像未包含浏览器。视频导出另需 FFmpeg，详见下方文档。
+- 导出 PDF 需要本机可用的 Chrome 或 Chromium，必要时通过 `CHROMIUM_EXECUTABLE_PATH` 指定可执行文件。精简 Docker 镜像未包含浏览器。视频导出另需 FFmpeg，可在源码根目录运行 `pnpm video --help` 查看用法。
 
 ## 开发与打包
 
@@ -69,21 +69,3 @@ npm run package:local
 - **教学内容**的范围见 [教学内容许可](CONTENT_LICENSE.md)。用户导入的题目、第三方素材和生成结果有各自的权利边界。
 - **ChalkAloud 名称与标识**见 [品牌使用说明](TRADEMARKS.md)。介绍派生项目时可以注明“基于 ChalkAloud 开发”。
 - **第三方软件和字体**适用各自的许可，包括 GSAP 的独立许可。详见 [第三方声明](THIRD_PARTY_NOTICES.md)。本机版和 Docker 镜像包含 `THIRD_PARTY_LICENSES.txt`，首页底部的「开源许可」可离线阅读项目许可。
-
-## 设计文档
-
-下列文档记录原始设计，实际启动方式和可用功能以上文为准。
-
-| 文档 | 内容 |
-|---|---|
-| [docs/01-overview.md](docs/01-overview.md) | 产品目标、用户、已确认决策、调研结论 |
-| [docs/02-architecture.md](docs/02-architecture.md) | 总体架构、目录结构、技术栈、数据流 |
-| [docs/03-lesson-dsl.md](docs/03-lesson-dsl.md) | 讲解脚本格式（Lesson / Step / Action） |
-| [docs/04-board-engine.md](docs/04-board-engine.md) | 白板引擎：布局、渲染、笔画动画、时间轴、主题 |
-| [docs/05-figure-plugins.md](docs/05-figure-plugins.md) | 图元插件规范与各题型域图元清单 |
-| [docs/06-orchestrator.md](docs/06-orchestrator.md) | AI 编排：识题、解题、校验、讲稿、插讲问答 |
-| [docs/07-volcengine.md](docs/07-volcengine.md) | 模型与语音接入：OpenAI 兼容 LLM SDK + 豆包语音合成/识别 |
-| [docs/08-session-interrupt.md](docs/08-session-interrupt.md) | 会话状态机、WebSocket 协议、打断机制 |
-| [docs/09-frontend.md](docs/09-frontend.md) | 前端页面：学生播放器、老师审阅、调试页 |
-| [docs/10-roadmap-testing.md](docs/10-roadmap-testing.md) | 里程碑、测试与评估方案 |
-| [docs/11-video-export.md](docs/11-video-export.md) | 竖屏/横屏视频导出与批量内容生产管线 |
