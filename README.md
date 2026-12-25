@@ -1,6 +1,8 @@
 # ChalkAI Physics
 
-**AI 物理板书老师** · [本地启动](#本地启动) · [开发与打包](#开发与打包) · [参与贡献](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+**简体中文** · [English](README.en.md)
+
+**AI 物理板书老师** · [本地启动](#本地启动) · [开发与打包](#开发与打包) · [欢迎交流](#欢迎交流) · [参与贡献](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
 **边画边讲，让物理看得懂、听得明。**
 
@@ -64,6 +66,15 @@ npm run package:local
 打包命令生成当前操作系统和 CPU 架构的 `dist/chalkai-physics-*` 目录。请在目标平台上构建，在源码根目录执行 `npm run test:browser -- dist/对应目录名` 验证新包，然后压缩整个发行目录。请使用干净的源码副本，发布前核对许可证、课程和配音的分发权限。仓库不自动上传任何发行包。
 
 本机版会复制当前 Node.js 的许可。若安装方式未提供该文件，请将 `NODE_LICENSE_PATH` 指向与当前版本匹配的 Node.js LICENSE 后再打包。
+
+## 欢迎交流
+
+欢迎老师、同学和开发者分享使用体验。哪一步板书帮你看懂了题目？哪处讲解还可以更清楚？
+
+- **交流与反馈** · 在 [GitHub Issues](https://github.com/cuiworks/chalkai-physics/issues) 分享课堂用法、提出功能建议或反馈问题。遇到物理错误时，请附上课名、播放时间和你认为正确的推导，方便大家复现和讨论。
+- **参与贡献** · 想补充原创示范课、改进板书或修复问题，可以先读 [贡献指南](CONTRIBUTING.md)，再提交 [Pull Request](https://github.com/cuiworks/chalkai-physics/pulls)。
+
+公开发帖前，请遮住学生姓名、学号和密钥等信息。若发现安全问题，请先询问私下联系方式，避免在公开帖子中披露漏洞细节。
 
 ## 开源许可
 
