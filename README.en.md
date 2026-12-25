@@ -16,15 +16,11 @@ The interface and sample lessons are in Simplified Chinese. This guide pairs Eng
 
 ## Quick start
 
-### From source with Node.js
+### Watch lessons with one file
 
-We recommend Node.js 24. Node.js 22.x is also supported from 22.13 onward. Run the following command from the repository root.
+If you have `ChalkAI-Physics.html`, double-click it. The first of 12 lessons starts in your browser. Use the selector at the top left to switch lessons. The board and captions work offline. Narration starts muted. Select the speaker to enable browser speech, which can use network voices.
 
-```sh
-npm start
-```
-
-The first launch needs internet access to install dependencies and build the web app. The launcher opens your browser at [http://127.0.0.1:3000](http://127.0.0.1:3000) by default. If the port is busy, it tries the next one. Use the address printed in the terminal. Keep the terminal open and press **Ctrl+C** to stop the app.
+To ask questions, generate lessons, review steps or export a PDF, use the local app below. Source checkouts omit the generated HTML file. See [Development and packaging](#development-and-packaging) to build it.
 
 ### From a prebuilt package
 
@@ -38,6 +34,18 @@ If you have a package for your operating system and CPU, extract the entire arch
 
 The same scripts also work in a source checkout with Node.js installed.
 
+Keep the launcher window open. If the browser doesn't open, copy the address shown there. Press **Ctrl+C** to stop.
+
+### From source with Node.js
+
+We recommend Node.js 24. Node.js 22.x is also supported from 22.13 onward. Run the following command from the repository root.
+
+```sh
+npm start
+```
+
+The first launch needs internet access to install dependencies and build the web app. The launcher opens your browser at [http://127.0.0.1:3000](http://127.0.0.1:3000) by default. If the port is busy, it tries the next one. Use the address printed in the terminal. Keep the terminal open and press **Ctrl+C** to stop the app.
+
 ### With Docker Compose
 
 Run the following command from the repository root. The first build requires internet access.
@@ -50,7 +58,7 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000). If port 3000 is busy, set `
 
 ## Your first lesson
 
-Select **示范微课** (Sample lesson) to see how the forces on a block balance on an incline. Drag the timeline to review the diagram and equations at any point. Select **黑板粉笔** (Blackboard) to match the screenshot above.
+On the home page, select **播放示范课** (Play sample lesson) to see how the forces on a block balance on an incline. Drag the timeline to review the diagram and equations at any point. Select **黑板粉笔** (Blackboard) to match the screenshot above.
 
 When a lesson has no recorded narration, the browser can read it aloud. Voice quality and timing depend on your browser and installed voices. The board and captions work without audio.
 
@@ -60,19 +68,17 @@ For a first test, copy the question below. It asks for the acceleration of a 2 k
 
 > 一个质量为 2 kg 的物体受到 6 N 的合力，它的加速度是多少？
 
-1. On the home page, choose **解题推演** (Solve a problem). Type a question or paste an image. For a topic overview, choose **知识点精讲** (Explain a concept).
-2. Select **开始板书推演** (Start lesson). If you haven’t configured a model, the settings dialog opens. Closing it preserves your question. You can also open **设置** (Settings) in the top right.
-3. Under **模型服务** (Model provider), choose a provider from the table below. Check **主模型** (Main model) against the model name or endpoint ID available to you.
-4. Select **测试连接** (Test connection). This sends a short request to the main model and may incur charges. The test does not save settings or check vision, speech, or other models.
-5. Choose **保存并开始讲解** (Save and start) or **保存设置** (Save settings). New lessons use the saved configuration immediately.
+1. Under **讲我的题** (Solve my problem), type a question or paste an image. For a topic overview, choose **讲知识点** (Explain a concept). Expand the grade and level controls only if you want to change them.
+2. Select **连接 AI 并讲解** (Connect AI and start). Choose a provider under **模型服务**. Closing settings preserves your question. **测试连接** (Test connection) is optional. It sends a short request to the main model and may incur charges. It does not save settings or test vision, speech, or other models.
+3. Select **保存并开始讲解** (Save and start). Next time, select **开始讲解** (Start lesson). If generation fails before the first step, **检查设置并重试** lets you correct the settings and retry the same question.
 
 | Provider | What to enter |
 | --- | --- |
-| Local Ollama | Start Ollama, choose **Ollama · 本机**, and enter the name of a model you’ve downloaded. In Docker, the preset uses `host.docker.internal`. Ollama on the host must accept connections from the container. |
-| Cloud service | Choose a preset and enter your own API key. Model names and availability vary by account and region. See [Volcengine Ark](https://docs.volcengine.com/docs/ark/model-list?lang=zh), [Alibaba Cloud Model Studio](https://help.aliyun.com/zh/model-studio/qwen-vl-compatible-with-openai), or [DeepSeek](https://api-docs.deepseek.com/). |
+| Local Ollama | Start Ollama, choose **Ollama · 本机**, and choose a downloaded model. A single available model is selected automatically. You can also enter a name manually. In Docker, the preset uses `host.docker.internal`. Ollama on the host must accept connections from the container. |
+| Cloud service | Choose a preset and paste your API key. **如何获取密钥** opens the provider’s instructions. Model names and availability vary by account and region. See [Volcengine Ark](https://docs.volcengine.com/docs/ark/model-list?lang=zh), [Alibaba Cloud Model Studio](https://help.aliyun.com/zh/model-studio/qwen-vl-compatible-with-openai), or [DeepSeek](https://api-docs.deepseek.com/). |
 | Custom endpoint | Choose **自定义兼容接口** and enter the base URL under **接口地址**. The service must support OpenAI-compatible Chat Completions, JSON output, and streaming. |
 
-Image questions require a vision-capable model. Under **高级设置** (Advanced settings), you can select separate models for solving problems, interpreting images, and answering follow-up questions, and adjust reasoning effort.
+Image questions require a vision-capable model. Under **高级设置** (Advanced settings), you can change the preset model name, configure narration, select separate models for solving problems, interpreting images, and answering follow-up questions, and adjust reasoning effort.
 
 Under **语音讲解** (Narration), choose browser speech, Doubao speech, or **仅显示字幕** (Captions only). Doubao speech requires a separate speech service key.
 
@@ -112,6 +118,8 @@ npm run test:browser
 ```
 
 The browser test uses a temporary data directory and a mock model. Install the Chromium build that matches Playwright or set `CHROMIUM_EXECUTABLE_PATH` to a compatible browser.
+
+Run `npm run package:demo` to generate `dist/ChalkAI-Physics.html`. You can share this file by itself. It uses system fonts, includes the player, examples and notices, and excludes user settings and lesson history. Run `npm run test:demo` to rebuild and check all 12 lessons with the browser offline.
 
 To build a local package, run `npm run package:local` in a clean checkout on the target operating system and CPU architecture. The result appears under `dist/chalkai-physics-*`. The packager copies the Node.js license. If it cannot find the file, set `NODE_LICENSE_PATH` to the license for your installed Node.js version and try again.
 

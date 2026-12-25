@@ -49,11 +49,27 @@ export class LocalSettings {
     this.apply(fs.existsSync(file) ? parse(JSON.parse(fs.readFileSync(file, "utf8"))) : undefined);
   }
 
+  private get ollamaOrigin() {
+    return this.env.PT_CONTAINER === "1" ? "http://host.docker.internal:11434" : "http://127.0.0.1:11434";
+  }
+
   private modelEndpoint(url: string) {
-    if (this.env.PT_CONTAINER === "1" && url === "http://127.0.0.1:11434/v1") {
-      return "http://host.docker.internal:11434/v1";
+    return url === "http://127.0.0.1:11434/v1" ? this.ollamaOrigin + "/v1" : url;
+  }
+
+  async listOllamaModels() {
+    try {
+      const response = await fetch(this.ollamaOrigin + "/api/tags", {
+        redirect: "error", signal: AbortSignal.timeout(3000),
+      });
+      if (!response.ok) throw new Error();
+      const { models } = z.object({
+        models: z.array(z.object({ name: model.min(1) }).nullable().catch(null)),
+      }).parse(await response.json());
+      return { models: [...new Set(models.flatMap(item => item ? [item.name] : []))] };
+    } catch {
+      throw new InputError("请先启动本机 Ollama，再点「刷新列表」。");
     }
-    return url;
   }
 
   private apply(config?: Config) {
@@ -177,16 +193,16 @@ export function installLocalRoutes(app: FastifyInstance, settings: LocalSettings
   app.get("/api/settings", async (_, reply) =>
     reply.header("Cache-Control", "no-store").send(settings.view()));
   const actions: Record<string, (req: FastifyRequest) => unknown> = {
-    "": req => settings.save(req.body),
-    "/test": req => settings.test(req.body),
-    "/reset": () => settings.reset(),
+    "": req => { settings.save(req.body); return settings.view(); },
+    "/test": async req => { await settings.test(req.body); return { ok: true }; },
+    "/reset": () => { settings.reset(); return settings.view(); },
+    "/ollama": () => settings.listOllamaModels(),
   };
   for (const [route, action] of Object.entries(actions)) {
     app.post("/api/settings" + route, { bodyLimit: 16384 }, async (req, reply) => {
       if (req.headers["x-physics-local"] !== "1") return reply.code(403).send({ error: "请从本机设置页面操作" });
       try {
-        await action(req);
-        return route === "/test" ? { ok: true } : settings.view();
+        return await action(req);
       } catch (e) {
         if (e instanceof InputError) return reply.code(400).send({ error: e.message });
         return reply.code(500).send({ error: "无法更新本机设置，请检查数据目录的写入权限。" });

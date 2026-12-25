@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   MessageSquare,
   CheckCircle2,
@@ -31,9 +30,10 @@ import {
 
 interface LessonPlayerProps {
   initialLessonId?: string;
+  standalone?: boolean;
 }
 
-export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
+export function LessonPlayer({ initialLessonId, standalone = false }: LessonPlayerProps) {
   const [lessonId, setLessonId] = useState(
     initialLessonId && SAMPLE_LESSONS.some((l) => l.id === initialLessonId)
       ? initialLessonId
@@ -68,13 +68,14 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
   const [qaInput, setQaInput] = useState("");
   const [qaAnswer, setQaAnswer] = useState<string | null>(null);
 
-  const lastSpokenStepRef = useRef<string | null>(null);
+  const [speechRevision, setSpeechRevision] = useState(0);
 
   // Mount board engine once
   useEffect(() => {
     if (!boardContainerRef.current) return;
     const board = createBoard(boardContainerRef.current, {
       registry: getRegistry(),
+      interactive: !standalone,
       theme,
     });
     boardRef.current = board;
@@ -126,17 +127,18 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
-    lastSpokenStepRef.current = null;
+    setShowProblem(false);
     setCheckpoint(null);
     setClickedObject(null);
     setQaAnswer(null);
-    setPlaying(false);
     const compiled = board.load(lesson);
     setPlan(compiled);
     setDurationSec(compiled.totalDurationSec);
     setTimeSec(0);
     setCurrentStepId(lesson.steps[0]?.id ?? null);
-  }, [lesson]);
+    if (standalone) board.play();
+    setPlaying(standalone);
+  }, [lesson, standalone]);
 
   // Sync theme
   useEffect(() => {
@@ -148,19 +150,17 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
     boardRef.current?.setRate(rate);
   }, [rate]);
 
-  // Optional browser Web Speech API narration for M1 demo (replaced by Volcengine TTS in M2)
+  // Restart the current sentence on replay, seek and resume.
   useEffect(() => {
     if (!voiceEnabled || !playing || !currentStepId || !plan) return;
-    if (lastSpokenStepRef.current === currentStepId) return;
     const timing = plan.timings.find((t) => t.stepId === currentStepId);
     if (!timing || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    lastSpokenStepRef.current = currentStepId;
-    window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(timing.plainText);
     utter.lang = "zh-CN";
     utter.rate = Math.min(1.8, Math.max(0.7, rate * 1.05));
     window.speechSynthesis.speak(utter);
-  }, [voiceEnabled, playing, currentStepId, plan, rate]);
+    return () => window.speechSynthesis.cancel();
+  }, [voiceEnabled, playing, currentStepId, plan, rate, speechRevision]);
 
   const currentTiming: StepTiming | undefined = useMemo(
     () => plan?.timings.find((t) => t.stepId === currentStepId),
@@ -202,13 +202,9 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
       board.pause();
       setPlaying(false);
       if (withHud) triggerHudPulse("pause");
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
     } else {
       if (timeSec >= durationSec - 0.1) {
         board.seek(0);
-        lastSpokenStepRef.current = null;
       }
       board.play();
       setPlaying(true);
@@ -219,7 +215,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
 
   function replayCurrentStep() {
     if (!currentStepId || !boardRef.current) return;
-    lastSpokenStepRef.current = null;
+    setSpeechRevision(n => n + 1);
     boardRef.current.seekToStep(currentStepId);
     boardRef.current.play();
     setPlaying(true);
@@ -227,18 +223,12 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
   }
 
   function handleSeek(sec: number) {
-    lastSpokenStepRef.current = null;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    setSpeechRevision(n => n + 1);
     boardRef.current?.seek(sec);
     pokeControls();
   }
 
   function handleToggleVoice() {
-    if (voiceEnabled && typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
     setVoiceEnabled((v) => !v);
     pokeControls();
   }
@@ -246,7 +236,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
   function handleBoardBackgroundClick(e: React.MouseEvent<HTMLDivElement>) {
     if (checkpoint || clickedObject || showInspector || showProblem) return;
     const target = e.target as Element | null;
-    if (target?.closest(".pt-object, .pt-write")) return;
+    if (!standalone && target?.closest(".pt-object, .pt-write")) return;
     togglePlay(true);
   }
 
@@ -324,7 +314,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || (e.target as HTMLElement)?.closest("dialog")) return;
       if (e.code === "Space" || e.key === "k" || e.key === "K") {
         e.preventDefault();
         togglePlay(true);
@@ -360,7 +350,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
             value={lesson.id}
             onChange={(e) => setLessonId(e.target.value)}
             aria-label="选择示范课"
-            className="max-w-[260px] truncate rounded-lg border border-[#dce1e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#16262e] outline-none focus:border-[#1b4d7e] sm:max-w-sm sm:text-sm"
+            className="min-w-0 max-w-[260px] truncate rounded-lg border border-[#dce1e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#16262e] outline-none focus:border-[#1b4d7e] sm:max-w-sm sm:text-sm"
           >
             {SAMPLE_LESSONS.map((item) => (
               <option key={item.id} value={item.id}>
@@ -370,7 +360,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
             ))}
           </select>
           <span className="hidden text-xs text-[#7b888e] lg:inline">
-            点击黑板上的力或公式可打断提问
+            {standalone ? "点击板书暂停，点喇叭开启朗读" : "点击黑板上的力或公式可打断提问"}
           </span>
         </div>
 
@@ -404,13 +394,13 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
               ))}
             </div>
           )}
-          <Link
+          {!standalone && <a
             href={`/lesson/${lesson.id}/review`}
             className="hidden items-center gap-1 rounded-lg border border-[#dce1e1] bg-white px-2.5 py-1 text-xs font-medium text-[#526066] transition hover:bg-[#faf9f5] hover:text-[#16262e] sm:inline-flex"
           >
             老师审阅
-          </Link>
-          <button
+          </a>}
+          {!standalone && <button
             onClick={() => setShowInspector((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
               showInspector
@@ -420,7 +410,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
           >
             <Code2 className="h-3.5 w-3.5" />
             脚本
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -434,22 +424,17 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
           style={{ containerType: "size" }}
         >
           <div
-            style={{
-              width: "min(100cqw, calc(100cqh * 16 / 9))",
-              height: "min(100cqh, calc(100cqw * 9 / 16))",
-              backgroundColor: THEMES[theme].background,
-            }}
             onPointerMove={pokeControls}
             onPointerLeave={handleStageLeave}
             onClick={handleBoardBackgroundClick}
             onDoubleClick={handleBoardBackgroundDoubleClick}
-            className={`relative isolate overflow-hidden select-none ${
+            className={`lesson-frame relative isolate overflow-hidden select-none ${
               isFullscreen
                 ? "rounded-none shadow-none"
                 : "rounded-2xl shadow-[0_22px_54px_-18px_rgba(16,28,34,0.48)] ring-1 ring-[#16262e]/25"
             }`}
           >
-            <div ref={boardContainerRef} className="h-full w-full" />
+            <div ref={boardContainerRef} style={{ backgroundColor: THEMES[theme].background }} className="lesson-board h-full w-full" />
 
             {/* Fullscreen Auto-Hiding Top Title Overlay */}
             {isFullscreen && (
@@ -488,7 +473,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
               <div
                 onClick={(e) => e.stopPropagation()}
                 onDoubleClick={(e) => e.stopPropagation()}
-                className="absolute top-3 right-3 left-3 z-30 mx-auto max-w-3xl rounded-xl border border-stone-200 bg-white/95 p-3.5 text-slate-900 shadow-2xl backdrop-blur"
+                className="absolute top-3 right-3 left-3 z-30 mx-auto max-h-[90%] max-w-3xl overflow-y-auto rounded-xl border border-stone-200 bg-white/95 p-3.5 text-slate-900 shadow-2xl backdrop-blur"
               >
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="rounded bg-sky-50 px-2 py-0.5 text-xs font-semibold text-[#1b4d7e]">
@@ -534,7 +519,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
             {/* Video-Style Floating Word-by-Word Subtitle (shifts cleanly above visible controls) */}
             {showSubtitle && !checkpoint && !clickedObject && !showInspector && (
               <div
-                className={`pointer-events-none absolute inset-x-3 z-10 flex justify-center transition-[bottom] duration-200 ease-out sm:inset-x-6 ${
+                className={`lesson-captions pointer-events-none absolute inset-x-3 z-10 flex justify-center transition-[bottom] duration-200 ease-out sm:inset-x-6 ${
                   controlsVisible ? "bottom-[72px] sm:bottom-[78px]" : "bottom-3 sm:bottom-4"
                 }`}
               >
@@ -596,7 +581,7 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
                 onDoubleClick={(e) => e.stopPropagation()}
                 className="absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
               >
-                <div className="w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl">
+                <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl">
                   <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
                     <Sparkles className="h-3.5 w-3.5" />
                     老师小提问
@@ -709,12 +694,12 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
                 {qaAnswer && (
                   <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">
                     <p>{qaAnswer}</p>
-                    <Link
+                    <a
                       href={`/lesson/${lesson.id}`}
                       className="mt-2 inline-block font-semibold text-[#1b4d7e] hover:underline"
                     >
                       在正式播放器中体验豆包语音与实时答疑 →
-                    </Link>
+                    </a>
                   </div>
                 )}
               </div>
@@ -732,12 +717,12 @@ export function LessonPlayer({ initialLessonId }: LessonPlayerProps) {
                     讲解脚本与步骤拆解（DSL 原始数据）
                   </h3>
                   <div className="flex items-center gap-3">
-                    <Link
+                    <a
                       href="/dev/figures"
                       className="text-xs font-medium text-[#1b4d7e] hover:underline"
                     >
                       去图元调试台 →
-                    </Link>
+                    </a>
                     <button
                       type="button"
                       onClick={() => setShowInspector(false)}

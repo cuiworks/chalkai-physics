@@ -106,3 +106,43 @@ body {
 .pt-write:hover {
   filter: drop-shadow(0 0 3px rgba(27, 77, 126, 0.3));
 }
+
+.lesson-frame {
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  height: min(100cqh, 56.25cqw);
+}
+
+/* Leave the diagrams unobstructed when the board is phone-sized. */
+@media (max-width: 639px) and (orientation: portrait) {
+  .lesson-frame {
+    height: min(100cqh, calc(56.25cqw + 14rem));
+    background: var(--bg-chalkboard-deep);
+  }
+
+  .lesson-board {
+    height: min(56.25cqw, 100%);
+  }
+
+  .lesson-captions {
+    inset: 56.25cqw 0 4rem;
+    overflow-y: auto;
+    pointer-events: auto;
+    align-items: safe center;
+    padding-block: 0.5rem;
+  }
+
+  .lesson-captions > div {
+    border: 0;
+    background: transparent;
+    padding-inline: 0;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    box-shadow: none;
+  }
+
+  .lesson-controls > div {
+    padding-top: 0;
+    background: var(--bg-chalkboard-deep);
+  }
+}

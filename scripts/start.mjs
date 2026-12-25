@@ -16,11 +16,15 @@ const flags = new Set(process.argv.slice(2));
 function run(bin, args, options = {}) {
   const result = spawnSync(bin, args, { stdio: "inherit", ...options });
   if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error("准备失败，请检查上方提示、网络和目录写入权限。");
+  if (result.status !== 0) {
+    throw new Error(args.includes("--frozen-lockfile")
+      ? "下载依赖失败。请确认网络可用、文件夹可以写入，再次启动即可重试。"
+      : "页面准备失败。请确认已完整解压到可写目录并有足够的磁盘空间，再次启动重试。");
+  }
 }
 
 function install() {
-  console.log("首次使用，正在安装项目依赖…");
+  console.log("首次启动需要联网下载文件，请保留此窗口。下载完成后会自动继续…");
   const pm = JSON.parse(fs.readFileSync("package.json", "utf8")).packageManager;
   const args = ["exec", "--yes", "--package=" + pm, "--", "pnpm", "install", "--frozen-lockfile"];
   if (process.env.npm_execpath?.endsWith("npm-cli.js")) {
@@ -63,7 +67,7 @@ function openBrowser(url) {
 async function main() {
   const [major, minor] = process.versions.node.split(".").map(Number);
   if (major < 22 || (major === 22 && minor < 13) || major === 23 && minor < 4) {
-    throw new Error("请使用 Node.js 22.13+ 或 24，或下载包含运行环境的本地版。");
+    throw new Error("当前 Node.js " + process.versions.node + " 版本过低。请从 https://nodejs.org/ 安装 Node.js 24 后重新启动，或使用本机版。");
   }
   await import("node:sqlite");
   if (flags.has("--doctor")) {
@@ -74,10 +78,11 @@ async function main() {
     console.log("FFmpeg", spawnSync("ffmpeg", ["-version"]).status === 0 ? "可用" : "未安装，仅视频导出需要");
     return;
   }
+  if (!flags.has("--build")) console.log("正在启动 ChalkAI Physics…");
   if (!bundled) {
     if (!hasDeps()) install();
     if (flags.has("--build") || needsBuild()) {
-      console.log("正在构建本地页面，后续启动会复用构建结果…");
+      console.log("正在准备页面，请稍候。下次启动可跳过此步骤…");
       run(process.execPath, [next, "build"], {
         cwd: path.resolve("apps/web"),
         env: { ...process.env, PT_LOCAL_BUILD: "1", NEXT_TELEMETRY_DISABLED: "1" },
@@ -104,7 +109,8 @@ async function main() {
   child.on("message", msg => {
     if (!msg.ready) return;
     const url = "http://127.0.0.1:" + port;
-    console.log("ChalkAI Physics 已启动，请保留此窗口，按 Ctrl+C 停止服务。");
+    console.log("\nChalkAI Physics 已启动，浏览器访问 " + url);
+    console.log("点击「播放示范课」即可看课，无需设置。请保留此窗口，按 Ctrl+C 停止。\n");
     process.send?.({ ready: true, url });
     if (!flags.has("--no-open") && !process.env.PT_NO_OPEN) openBrowser(url);
   });

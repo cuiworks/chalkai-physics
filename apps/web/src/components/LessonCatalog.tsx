@@ -47,14 +47,14 @@ export function LessonCatalog() {
   }, [branch]);
 
   return (
-    <section id="catalog" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section id="catalog" className="mx-auto max-w-7xl scroll-mt-14 px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#dce1e1] pb-4">
         <div>
           <h2 className="font-academic text-2xl font-semibold text-[#16262e]">
-            经典物理示范课档案
+            全部示范课
           </h2>
           <p className="mt-1 text-sm text-[#526066]">
-            涵盖力学、运动学、电路、磁场偏转、几何光学与机械波，点开即可观看完整同步板书
+            选一节直接看。拖动进度条，可以重看没跟上的那一步。
           </p>
         </div>
 

@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen antialiased">
         <LocalSettingsProvider>
           <header className="sticky top-0 z-30 border-b border-[#dce1e1] bg-[#faf9f5]/92 backdrop-blur-md">
-            <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
+            <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 max-[360px]:px-2 sm:px-6">
               <Link href="/" className="group flex items-center gap-2 sm:gap-2.5 text-[#16262e]">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#16262e]/15 bg-[#16262e] text-[#faf9f5] shadow-xs transition group-hover:bg-[#1b4d7e]">
                   <svg
@@ -44,18 +44,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </span>
               </Link>
 
-              <nav className="flex items-center gap-1 text-sm font-medium text-[#526066]">
+              <nav className="flex items-center gap-1 text-sm font-medium whitespace-nowrap text-[#526066] max-[360px]:gap-0 max-[360px]:text-xs">
                 <Link
-                  href="/"
-                  className="hidden rounded-md px-3 py-1.5 transition hover:bg-[#16262e]/5 hover:text-[#16262e] sm:inline-flex"
+                  href="/#problem"
+                  className="rounded-md px-1.5 py-1.5 transition hover:bg-[#16262e]/5 hover:text-[#16262e] sm:px-3"
                 >
-                  开始推演
+                  讲题
                 </Link>
                 <Link
-                  href="/lesson/incline-static-01"
+                  href="/#catalog"
                   className="rounded-md px-1.5 py-1.5 sm:px-3 transition hover:bg-[#16262e]/5 hover:text-[#16262e]"
                 >
-                  示范微课
+                  示范课
                 </Link>
                 <SettingsButton />
               </nav>

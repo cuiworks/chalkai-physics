@@ -2,12 +2,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import Fastify from "fastify";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadLlmConfig } from "@chalkai-physics/orchestrator";
 import { LocalSettings, installLocalRoutes } from "./settings.js";
 
 const dirs: string[] = [];
 afterEach(() => {
+  vi.restoreAllMocks();
   for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -100,6 +101,31 @@ describe("local configuration", () => {
   it("keeps credentials in legacy environment URLs out of the settings response", async () => {
     const { request } = fixture({ LLM_BASE_URL: "https://user:test-secret@example.org/v1?key=more-secret" });
     expect((await request()).body).not.toContain("secret");
+  });
+
+  it.each(["0", "1"])("lists only installed names from the fixed Ollama host (container %s)", async container => {
+    const { request } = fixture({ PT_CONTAINER: container, LLM_API_KEY: "secret" });
+    const fetchModels = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({
+      models: [{ name: "physics:7b", details: "extra" }, {}, { name: "physics:7b" }, { name: "tiny" }],
+    }));
+    const result = await request({ baseUrl: "https://example.org" }, "/ollama");
+    expect(result.json()).toEqual({ models: ["physics:7b", "tiny"] });
+    const host = container === "1" ? "host.docker.internal" : "127.0.0.1";
+    expect(fetchModels).toHaveBeenCalledWith(`http://${host}:11434/api/tags`, expect.objectContaining({ redirect: "error" }));
+    expect(fetchModels.mock.calls[0][1]?.headers).toBeUndefined();
+  });
+
+  it("distinguishes an empty library from unavailable Ollama without changing settings", async () => {
+    const { request, file } = fixture();
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ models: [] }))
+      .mockRejectedValueOnce(new Error("private error"));
+    expect((await request({}, "/ollama")).json()).toEqual({ models: [] });
+    const error = await request({}, "/ollama");
+    expect(error.statusCode).toBe(400);
+    expect(error.json().error).toMatch(/启动.*Ollama/);
+    expect(error.body).not.toContain("private error");
+    expect(fs.existsSync(file)).toBe(false);
   });
 
   it("routes the Ollama preset to the host only in the local container", async () => {

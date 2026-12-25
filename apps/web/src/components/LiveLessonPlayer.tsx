@@ -409,6 +409,9 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
       setLessonComplete(true);
       setStage("done");
       autoStartedRef.current = true;
+      audioClockRef.current?.play();
+      boardRef.current?.play();
+      setPlaying(true);
     };
 
     const flushPendingSteps = () => {
@@ -764,14 +767,21 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
     const cleaned = qText.trim();
     if (!cleaned) return;
     if (offlineSampleMode) {
-      setQaError("当前处于离线板书模式，启动本地实时讲解服务后即可向老师实时打断提问。");
+      setQaError("现在只能看示范课。请启动本机服务并刷新页面后再提问。");
       return;
     }
+    if (!profile?.configured) {
+      setQaInput(cleaned);
+      return openSettings({ action: "提问", resume: () => sendQuestion(cleaned) });
+    }
+    sendQuestion(cleaned);
+  }
+
+  function sendQuestion(cleaned: string) {
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
       setQaError("讲解连接已断开，请刷新页面后重试。");
       return;
     }
-    if (!profile?.configured) return openSettings();
     setQaError(null);
     setQaMessages((prev) => [...prev, { role: "student", text: cleaned }]);
     setQaInput("");
@@ -828,7 +838,13 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
   function switchStudentLevel(nextLevel: StudentLevel) {
     setLevelMenuOpen(false);
     if (nextLevel === studentLevel) return;
-    if (!profile?.configured) return openSettings();
+    if (!profile?.configured) {
+      return openSettings({ action: "重新讲解", resume: () => restartLesson(nextLevel) });
+    }
+    restartLesson(nextLevel);
+  }
+
+  function restartLesson(nextLevel: StudentLevel) {
     const textForRestart = sourceText.trim() || meta?.problem?.text?.trim() || "";
     if (!textForRestart && !uploadedImage) return;
 
@@ -945,6 +961,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement | null)?.closest("dialog")) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.code === "Space" || e.key === "k" || e.key === "K") {
@@ -977,13 +994,14 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
   const canSwitchLevel = Boolean(
     !offlineSampleMode && (sourceText.trim() || meta?.problem?.text?.trim() || uploadedImage)
   );
+  const canRetry = Boolean(errorMsg && !isSampleLesson && !steps.length && canSwitchLevel);
 
   const isDarkBoard = theme === "blackboard";
 
   return (
     <div className="flex h-[calc(100dvh-56px)] flex-col overflow-hidden bg-[#faf9f5]">
       {/* Compact Top Bar */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#dce1e1] bg-white/92 px-3 py-1.5 text-[#16262e] backdrop-blur-sm sm:px-4">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#dce1e1] bg-white/92 lg:flex-nowrap px-3 py-1.5 text-[#16262e] backdrop-blur-sm sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
           <Link
             href={withUsageParam("/", showUsage)}
@@ -997,7 +1015,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
               value={resolvedLessonId}
               onChange={(e) => router.push(withUsageParam(`/lesson/${e.target.value}`, showUsage))}
               aria-label="切换经典示范课"
-              className="max-w-[240px] truncate rounded-lg border border-[#dce1e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#16262e] outline-none focus:border-[#1b4d7e] sm:max-w-md sm:text-sm"
+              className="min-w-0 max-w-[240px] truncate rounded-lg border border-[#dce1e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#16262e] outline-none focus:border-[#1b4d7e] sm:max-w-md sm:text-sm"
             >
               {SAMPLE_LESSONS.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -1071,7 +1089,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 max-sm:[&>button]:px-1.5">
           <div className="relative">
             <button
               type="button"
@@ -1094,7 +1112,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
                   className="fixed inset-0 z-30"
                   onClick={() => setLevelMenuOpen(false)}
                 />
-                <div className="absolute right-0 z-40 mt-1.5 w-64 rounded-xl border border-[#dce1e1] bg-white p-1.5 text-[#16262e] shadow-xl">
+                <div className="absolute left-0 z-40 mt-1.5 w-64 rounded-xl border border-[#dce1e1] bg-white p-1.5 text-[#16262e] shadow-xl lg:right-0 lg:left-auto">
                   <div className="px-2.5 py-1.5 text-[11px] font-medium text-[#7b888e]">
                     听不懂或想拔高？切换水平重新讲解
                   </div>
@@ -1220,15 +1238,22 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
               : "border-b border-amber-200 bg-amber-50 text-amber-900"
           }`}
         >
-          <div className="flex items-center gap-1.5 truncate">
+          <div className="flex min-w-0 items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">
+            <span className="line-clamp-3 break-all">
+              {canRetry && "讲解未能开始，题目已保留。"}
               {errorMsg ??
                 (offlineSampleMode
                   ? ttsWarning
                   : `云端语音不可用，已切换到浏览器朗读。`)}
             </span>
           </div>
+          {canRetry && (
+            <button type="button" className="shrink-0 rounded border border-red-300 bg-white px-2 py-1"
+              onClick={() => openSettings({ action: "重试", resume: () => restartLesson(studentLevel) })}>
+              检查设置并重试
+            </button>
+          )}
           {!errorMsg && ttsWarning && (
             <button
               type="button"
@@ -1251,23 +1276,18 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
           style={{ containerType: "size" }}
         >
           <div
-            style={{
-              width: "min(100cqw, calc(100cqh * 16 / 9))",
-              height: "min(100cqh, calc(100cqw * 9 / 16))",
-              backgroundColor: THEMES[theme].background,
-            }}
             onPointerMove={pokeControls}
             onPointerLeave={handleStageLeave}
             onClick={handleBoardBackgroundClick}
             onDoubleClick={handleBoardBackgroundDoubleClick}
-            className={`relative isolate overflow-hidden select-none ${
+            className={`lesson-frame relative isolate overflow-hidden select-none ${
               isFullscreen
                 ? "rounded-none shadow-none"
                 : "rounded-2xl shadow-[0_22px_54px_-18px_rgba(16,28,34,0.48)] ring-1 ring-[#16262e]/25"
             }`}
           >
             {/* Board Canvas */}
-            <div ref={boardContainerRef} className="h-full w-full" />
+            <div ref={boardContainerRef} style={{ backgroundColor: THEMES[theme].background }} className="lesson-board h-full w-full" />
 
             {/* Fullscreen Auto-Hiding Top Title Overlay */}
             {isFullscreen && (
@@ -1314,7 +1334,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
               <div
                 onClick={(e) => e.stopPropagation()}
                 onDoubleClick={(e) => e.stopPropagation()}
-                className="absolute top-3 right-3 left-3 z-30 mx-auto max-w-3xl rounded-xl border border-stone-200 bg-white/95 p-3.5 text-slate-900 shadow-2xl backdrop-blur"
+                className="absolute top-3 right-3 left-3 z-30 mx-auto max-h-[90%] max-w-3xl overflow-y-auto rounded-xl border border-stone-200 bg-white/95 p-3.5 text-slate-900 shadow-2xl backdrop-blur"
               >
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="rounded bg-sky-50 px-2 py-0.5 text-xs font-semibold text-[#1b4d7e]">
@@ -1379,7 +1399,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
             {/* Video-Style Floating Word-by-Word Subtitle (shifts cleanly above visible controls) */}
             {showSubtitle && !checkpoint && !qaOpen && (currentTiming || steps.length > 0) && (
               <div
-                className={`pointer-events-none absolute inset-x-3 z-10 flex justify-center transition-[bottom] duration-200 ease-out sm:inset-x-6 ${
+                className={`lesson-captions pointer-events-none absolute inset-x-3 z-10 flex justify-center transition-[bottom] duration-200 ease-out sm:inset-x-6 ${
                   controlsVisible ? "bottom-[72px] sm:bottom-[78px]" : "bottom-3 sm:bottom-4"
                 }`}
               >
@@ -1449,7 +1469,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
                 onDoubleClick={(e) => e.stopPropagation()}
                 className="absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
               >
-                <div className="w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl">
+                <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-5 shadow-2xl">
                   <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
                     <Sparkles className="h-3.5 w-3.5" />
                     老师小提问
@@ -1508,12 +1528,12 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
               <div
                 onClick={(e) => e.stopPropagation()}
                 onDoubleClick={(e) => e.stopPropagation()}
-                className="absolute right-3 bottom-3 z-30 flex max-h-[82%] w-full max-w-md flex-col rounded-2xl border border-sky-200 bg-white/95 p-4 text-slate-900 shadow-2xl backdrop-blur"
+                className="absolute right-3 bottom-3 z-30 flex max-h-[90%] w-[calc(100%-1.5rem)] max-w-md flex-col overflow-y-auto rounded-2xl border border-sky-200 bg-white/95 p-4 text-slate-900 shadow-2xl backdrop-blur"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                     <MessageSquare className="h-4 w-4 text-[#1b4d7e]" />
-                    打断提问
+                    向老师提问
                     {qaObjectId && (
                       <code className="rounded bg-sky-50 px-1.5 text-xs text-[#1b4d7e]">
                         {qaObjectId}
@@ -1524,7 +1544,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
                     onClick={resumeFromQa}
                     className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-stone-200"
                   >
-                    继续主线讲解
+                    继续听课
                   </button>
                 </div>
 
@@ -1581,7 +1601,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
                     value={qaInput}
                     onChange={(e) => setQaInput(e.target.value)}
                     placeholder="输入哪里没听懂..."
-                    className="flex-1 rounded-lg border border-stone-200 px-3 py-1.5 text-sm outline-none focus:border-[#1b4d7e]"
+                    className="min-w-0 flex-1 rounded-lg border border-stone-200 px-3 py-1.5 text-sm outline-none focus:border-[#1b4d7e]"
                   />
                   <button
                     type="submit"
@@ -1589,7 +1609,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
                     className="inline-flex items-center gap-1 rounded-lg bg-[#1b4d7e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#143c63] disabled:bg-slate-300"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    问老师
+                    {profile?.configured ? "问老师" : "连接 AI 并提问"}
                   </button>
                 </form>
               </div>

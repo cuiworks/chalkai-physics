@@ -11,37 +11,37 @@ interface Specimen {
   key: SpecimenKey;
   label: string;
   lessonId: string;
-  caption: string;
+  question: string;
   equations: string[];
 }
 
 const SPECIMENS: Specimen[] = [
   {
     key: "mechanics",
-    label: "斜面力学",
+    label: "斜面受力",
     lessonId: "incline-static-01",
-    caption: "正交分解与静力平衡",
+    question: "物块为什么没滑下去？",
     equations: ["N = mg cos θ", "f = mg sin θ"],
   },
   {
     key: "em",
     label: "磁场偏转",
     lessonId: "magnetic-deflection-09",
-    caption: "洛伦兹力提供向心力",
+    question: "带电粒子为什么会转弯？",
     equations: ["qvB = mv² / R", "R = mv / qB"],
   },
   {
     key: "optics",
     label: "透镜成像",
     lessonId: "convex-lens-imaging-10",
-    caption: "主光轴与三条特殊光线",
+    question: "蜡烛的像会落在哪里？",
     equations: ["1/u + 1/v = 1/f", "m = −v / u"],
   },
   {
     key: "kinematics",
-    label: "平抛分解",
+    label: "平抛运动",
     lessonId: "projectile-motion-06",
-    caption: "水平匀速与竖直自由落体",
+    question: "小球落地时有多快？",
     equations: ["x = v₀t", "y = ½gt²"],
   },
 ];
@@ -53,22 +53,20 @@ export function HeroPhysicsPlate() {
 
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-[#16262e]/15 bg-[#16262e] text-[#eef3f4] shadow-[0_18px_42px_-20px_rgba(22,38,46,0.45)]">
-      {/* Specimen Tab Header */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#101c22] px-3.5 py-2">
-        <div className="flex items-center gap-1" role="tablist" aria-label="物理图谱示例">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#101c22] px-2 py-2 sm:px-4">
+        <div className="flex w-full justify-between sm:w-auto sm:gap-1" role="group" aria-label="选择示范课">
           {SPECIMENS.map((item) => {
             const selected = item.key === active;
             return (
               <button
                 key={item.key}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => setActive(item.key)}
-                className={`rounded px-2.5 py-1 text-xs font-medium transition ${
+                className={`rounded-md px-1.5 py-1.5 text-xs font-medium transition lg:px-3 lg:text-sm ${
                   selected
                     ? "bg-white/14 text-white"
-                    : "text-slate-400 hover:text-slate-200"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -76,20 +74,23 @@ export function HeroPhysicsPlate() {
             );
           })}
         </div>
-        <span className="hidden font-math text-[11px] italic text-slate-400 sm:inline">
-          {current.caption}
+        <span className="hidden shrink-0 text-xs text-emerald-200 lg:inline">
+          无需设置
         </span>
       </div>
 
-      {/* Live SVG Chalkboard Specimen */}
-      <div className="bg-chalk-grid relative aspect-[16/10] w-full overflow-hidden p-3">
+      <Link
+        href={withUsageParam(`/lesson/${current.lessonId}`, showUsage)}
+        aria-label={`播放示范课 · ${current.label}`}
+        className="group rounded-b-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-300"
+      >
         <svg
           key={active}
           viewBox="0 0 480 300"
-          className="h-full w-full select-none"
+          className="bg-chalk-grid block aspect-[2/1] w-full select-none sm:aspect-[16/9] md:aspect-[16/10] lg:aspect-[2/1]"
           style={{ textRendering: "geometricPrecision" }}
           role="img"
-          aria-label={current.caption}
+          aria-label={current.label}
         >
           {/* Subtle coordinate corner ticks */}
           <g stroke="rgba(226,236,240,0.22)" strokeWidth="1">
@@ -103,6 +104,7 @@ export function HeroPhysicsPlate() {
             <g>
               {/* Incline plane (30 deg exact) */}
               <polygon
+                pathLength={360}
                 points="68,242 308,242 308,104"
                 fill="rgba(255,255,255,0.035)"
                 stroke="#d6e2e6"
@@ -404,21 +406,17 @@ export function HeroPhysicsPlate() {
             ))}
           </g>
         </svg>
-      </div>
-
-      {/* Bottom Launch Bar */}
-      <div className="flex items-center justify-between border-t border-white/10 bg-[#101c22] px-4 py-2.5">
-        <span className="text-xs text-slate-300">
-          {current.label} · {current.caption}
-        </span>
-        <Link
-          href={withUsageParam(`/lesson/${current.lessonId}`, showUsage)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-3 py-1 text-xs font-medium text-white transition hover:bg-white/18"
-        >
-          <Play className="h-3 w-3 fill-current" />
-          观看完整板书推演
-        </Link>
-      </div>
+        <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#101c22] px-3 py-3 sm:px-5 sm:py-4">
+          <div>
+            <span className="mb-1 block text-xs text-emerald-200 lg:hidden">无需设置</span>
+            <span className="font-academic text-sm font-semibold lg:text-lg">{current.question}</span>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-[#16262e] transition group-hover:bg-emerald-100 lg:px-5">
+            <Play size={14} className="fill-current" />
+            播放示范课
+          </span>
+        </div>
+      </Link>
     </div>
   );
 }

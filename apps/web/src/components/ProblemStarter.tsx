@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import {
   Send,
   Loader2,
-  CirclePlay,
+  ChevronDown,
   Clock,
   ImagePlus,
   X,
-  GraduationCap,
+  SlidersHorizontal,
 } from "lucide-react";
 import type { Grade, LessonMode, StudentLevel } from "@chalkai-physics/dsl";
 import { compressImageToDataUrl, type CompressedImage } from "@/lib/imageCompress";
@@ -20,7 +20,6 @@ import {
   loadSavedStudentLevel,
   saveStudentLevel,
   STUDENT_LEVEL_OPTIONS,
-  studentLevelActiveBtnClass,
   studentLevelBadgeClass,
 } from "@/lib/studentLevel";
 import { useShowUsage, withUsageParam } from "@/lib/usageMetrics";
@@ -63,7 +62,10 @@ export function ProblemStarter() {
   const router = useRouter();
   const showUsage = useShowUsage();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("");
+  const [processing, setProcessing] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [grade, setGrade] = useState<Grade>("senior");
   const [studentLevel, setStudentLevel] = useState<StudentLevel>("standard");
   const [mode, setMode] = useState<LessonMode>("problem");
@@ -78,12 +80,16 @@ export function ProblemStarter() {
   }, []);
 
   async function attachImageFile(file: File | Blob) {
+    if (processing) return;
     setImageError(null);
+    setProcessing(true);
     try {
       const compressed = await compressImageToDataUrl(file);
       setImage(compressed);
     } catch (err) {
-      setImageError(err instanceof Error ? err.message : "图片处理失败");
+      setImageError(err instanceof Error ? err.message : "图片处理失败，请换一张清晰的截图。");
+    } finally {
+      setProcessing(false);
     }
   }
 
@@ -106,9 +112,9 @@ export function ProblemStarter() {
     e.preventDefault();
     setDragging(false);
     const file = e.dataTransfer.files?.[0];
-    if (file && file.type.startsWith("image/")) {
-      void attachImageFile(file);
-    }
+    if (!file) return;
+    if (file.type.startsWith("image/")) void attachImageFile(file);
+    else setImageError("请拖入图片文件，或直接粘贴题目文字。");
   }
 
   function handleSelectLevel(next: StudentLevel) {
@@ -116,252 +122,152 @@ export function ProblemStarter() {
     saveStudentLevel(next);
   }
 
+  const hasQuestion = Boolean(text.trim() || image);
+  const concept = mode === "concept";
+  const activeLevel = getStudentLevelMeta(studentLevel);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const cleaned = text.trim();
-    if (!cleaned && !image) return;
+    if (processing || submitting) return;
     if (!profile?.configured) {
-      open(startLesson);
-      return;
+      open(hasQuestion ? { action: "开始讲解", resume: startLesson } : undefined);
+    } else if (hasQuestion) {
+      startLesson();
+    } else {
+      textRef.current?.focus();
     }
-    startLesson();
   }
 
   function startLesson() {
-    const cleaned = text.trim();
+    try {
+      sessionStorage.setItem("pt_pending_session", JSON.stringify({
+        text: text.trim() || undefined, imageBase64: image?.dataUrl,
+        grade, studentLevel, mode, ts: Date.now(),
+      }));
+    } catch {
+      setSubmitError("暂时无法保存题目。请允许浏览器存储，或换一张小一点的截图后重试。");
+      return;
+    }
     setSubmitting(true);
-    sessionStorage.setItem(
-      "pt_pending_session",
-      JSON.stringify({
-        text: cleaned || undefined,
-        imageBase64: image?.dataUrl,
-        grade,
-        studentLevel,
-        mode,
-        ts: Date.now(),
-      })
-    );
     router.push(withUsageParam("/lesson/new", showUsage));
   }
 
-  const activeLevelMeta = getStudentLevelMeta(studentLevel);
-
   return (
-    <div className="mt-6">
-      <form
-        onSubmit={handleSubmit}
-        onPaste={handlePaste}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={handleDrop}
-        className={`rounded-xl border bg-white p-4 shadow-[0_8px_30px_-18px_rgba(22,38,46,0.22)] transition sm:p-5 ${
-          dragging
-            ? "border-[#1b4d7e] ring-2 ring-[#1b4d7e]/15"
-            : "border-[#d4dbdc]"
-        }`}
-      >
-        {/* Top segmented switches */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-lg border border-[#dce1e1] bg-[#faf9f5] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setGrade("junior")}
-                className={`rounded-md px-3 py-1 font-medium transition ${
-                  grade === "junior"
-                    ? "bg-[#1f6f54] text-white"
-                    : "text-[#526066] hover:text-[#16262e]"
-                }`}
-              >
-                初中物理
-              </button>
-              <button
-                type="button"
-                onClick={() => setGrade("senior")}
-                className={`rounded-md px-3 py-1 font-medium transition ${
-                  grade === "senior"
-                    ? "bg-[#1b4d7e] text-white"
-                    : "text-[#526066] hover:text-[#16262e]"
-                }`}
-              >
-                高中物理
-              </button>
-            </div>
-
-            <div className="inline-flex rounded-lg border border-[#dce1e1] bg-[#faf9f5] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setMode("problem")}
-                className={`rounded-md px-2.5 py-1 font-medium transition ${
-                  mode === "problem"
-                    ? "bg-[#16262e] text-white"
-                    : "text-[#526066] hover:text-[#16262e]"
-                }`}
-              >
-                解题推演
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("concept")}
-                className={`rounded-md px-2.5 py-1 font-medium transition ${
-                  mode === "concept"
-                    ? "bg-[#16262e] text-white"
-                    : "text-[#526066] hover:text-[#16262e]"
-                }`}
-              >
-                知识点精讲
-              </button>
-            </div>
-          </div>
-
+    <form
+      id="problem"
+      aria-label="我的题目"
+      onSubmit={handleSubmit}
+      onPaste={handlePaste}
+      onDragOver={e => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={handleDrop}
+      className="min-w-0 scroll-mt-20 rounded-xl border border-[#d4dbdc] bg-white p-4 shadow-[0_8px_30px_-18px_rgba(22,38,46,0.22)] sm:p-5 xl:p-6"
+    >
+      <div className="mb-4 flex items-center gap-5" role="group" aria-label="讲解内容">
+        {(["problem", "concept"] as const).map(value => (
           <button
+            key={value}
             type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4dbdc] bg-[#faf9f5] px-2.5 py-1 text-xs font-medium text-[#16262e] transition hover:border-[#1b4d7e] hover:text-[#1b4d7e]"
+            aria-pressed={mode === value}
+            onClick={() => setMode(value)}
+            className="border-b-2 border-transparent pb-1.5 text-sm font-medium text-[#526066] hover:text-[#1b4d7e] aria-pressed:border-[#1b4d7e] aria-pressed:font-semibold aria-pressed:text-[#1b4d7e] sm:text-base"
           >
-            <ImagePlus className="h-3.5 w-3.5" />
-            上传或粘贴题图
+            {value === "problem" ? "讲我的题" : "讲知识点"}
           </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) void attachImageFile(f);
-              e.target.value = "";
-            }}
-          />
-        </div>
+        ))}
+      </div>
 
-        {/* Student Level selector bar */}
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-[#e7ebeb] bg-[#faf9f5]/80 px-3 py-2 text-xs">
-          <div className="flex items-center gap-1.5 font-medium text-[#3b4a52]">
-            <GraduationCap className="h-3.5 w-3.5 text-[#1b4d7e]" />
-            <span>学生水平</span>
-          </div>
-          <div
-            className="inline-flex rounded-md border border-[#dce1e1] bg-white p-0.5"
-            role="radiogroup"
-            aria-label="学生水平设置"
-          >
-            {STUDENT_LEVEL_OPTIONS.map((opt) => {
-              const active = studentLevel === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => handleSelectLevel(opt.value)}
-                  className={`rounded px-2.5 py-0.5 font-medium transition ${
-                    active
-                      ? studentLevelActiveBtnClass(opt.value)
-                      : "text-[#526066] hover:text-[#16262e]"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-          <span className="text-[#69777d]">{activeLevelMeta.description}</span>
-        </div>
-
-        {/* Main Input */}
+      <div className={`rounded-lg border bg-[#faf9f5]/50 p-3 focus-within:border-[#1b4d7e] focus-within:ring-2 focus-within:ring-[#1b4d7e]/10 ${dragging ? "border-[#1b4d7e] ring-2 ring-[#1b4d7e]/15" : "border-[#d4dbdc]"}`}>
         <textarea
+          ref={textRef}
+          aria-label={concept ? "知识点" : "物理题目"}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={e => setText(e.target.value)}
           rows={3}
-          placeholder={
-            mode === "problem"
-              ? "输入物理题目文字，或直接粘贴截图（Ctrl+V / Cmd+V）、拖拽题图至此..."
-              : "输入需要精讲的物理概念或规律，例如：楞次定律与感应电流方向、牛顿第二定律..."
-          }
-          className="w-full resize-none rounded-lg border border-[#e3e7e7] bg-[#faf9f5]/55 px-3.5 py-2.5 text-sm leading-relaxed text-[#16262e] placeholder:text-[#8c989e] outline-none transition focus:border-[#1b4d7e] focus:bg-white focus:ring-2 focus:ring-[#1b4d7e]/10"
+          placeholder={concept ? "想听哪个知识点？比如，为什么坐车急刹时身体会往前倾？" : "把题目打在这里，或直接粘贴、拖入截图。"}
+          className="block w-full resize-y text-base leading-relaxed placeholder:text-[#637177] focus:outline-none sm:text-sm xl:min-h-24"
         />
-
-        {/* Attached Problem Photo Preview */}
         {image && (
-          <div className="mt-2.5 flex items-center gap-3 rounded-lg border border-[#1b4d7e]/25 bg-[#f4f8fb] p-2.5">
+          <div className="mt-2 flex items-center gap-3 text-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={image.dataUrl}
-              alt="待识别题目图片"
-              className="h-14 w-20 rounded border border-[#dce1e1] bg-white object-cover"
-            />
-            <div className="min-w-0 flex-1 text-xs">
-              <div className="font-medium text-[#16262e]">已附加题目图片</div>
-              <div className="mt-0.5 text-[#7b888e]">
-                {image.width} × {image.height} px，约 {image.sizeKB} KB
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setImage(null)}
-              className="rounded-md p-1 text-[#7b888e] hover:bg-white hover:text-[#16262e]"
-              title="移除图片"
-            >
-              <X className="h-4 w-4" />
+            <img src={image.dataUrl} alt="待讲解的题图" className="h-14 w-20 rounded border border-[#dce1e1] bg-white object-contain" />
+            <span className="flex-1 text-[#526066]">已添加题图，可补充文字</span>
+            <button type="button" disabled={processing} onClick={() => setImage(null)}
+              className="rounded-md p-2 text-[#526066] hover:bg-white" aria-label="移除图片">
+              <X size={16} />
             </button>
           </div>
         )}
-        {imageError && <p className="mt-1.5 text-xs font-medium text-[#b83b2e]">{imageError}</p>}
-
-        {/* Bottom row: quick examples + primary action */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-[#7b888e]">试一题：</span>
-            {QUICK_PROBLEMS.map((q) => (
-              <button
-                key={q.label}
-                type="button"
-                onClick={() => {
-                  setGrade(q.grade);
-                  setMode("problem");
-                  setImage(null);
-                  setText(q.text);
-                }}
-                className="rounded-md border border-[#e3e7e7] bg-[#faf9f5] px-2.5 py-1 text-xs text-[#526066] transition hover:border-[#1b4d7e]/40 hover:bg-white hover:text-[#1b4d7e]"
-              >
-                {q.label}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="submit"
-            disabled={(!text.trim() && !image) || submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1b4d7e] px-5 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-[#143c63] disabled:cursor-not-allowed disabled:bg-[#c5ced1]"
-          >
-            {submitting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-3.5 w-3.5" />
-            )}
-            开始板书推演
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={e => {
+            const file = e.target.files?.[0];
+            if (file) void attachImageFile(file);
+            e.target.value = "";
+          }} />
+          <button type="button" disabled={processing} onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#d4dbdc] bg-white px-2.5 py-1.5 text-sm font-medium hover:border-[#1b4d7e] hover:text-[#1b4d7e]">
+            <ImagePlus size={16} />{processing ? "正在处理…" : image ? "换一张" : "上传题图"}
           </button>
+          {profile?.configured && !hasQuestion && !processing && (
+            concept ? (
+              <button type="button" className="py-1.5 text-sm text-[#1b4d7e] hover:underline" onClick={() => {
+                setText(grade === "junior" ? "惯性" : "牛顿第二定律");
+                textRef.current?.focus();
+              }}>填入示例</button>
+            ) : (
+              <select aria-label="填入例题" value="" className="py-1.5 text-sm text-[#1b4d7e]" onChange={e => {
+                const example = QUICK_PROBLEMS[Number(e.target.value)];
+                setText(example.text);
+                setGrade(example.grade);
+                textRef.current?.focus();
+              }}>
+                <option value="" disabled>填入例题</option>
+                {QUICK_PROBLEMS.map((q, i) => <option key={q.label} value={i}>{q.label}</option>)}
+              </select>
+            )
+          )}
         </div>
+        {imageError && <p role="alert" className="mt-2 text-xs text-[#b83b2e]">{imageError}</p>}
+      </div>
 
-        {profile !== undefined && !profile?.configured && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e3e7e7] pt-3 text-xs">
-            <a href="/lesson/incline-static-01" className="inline-flex items-center gap-1.5 font-medium text-[#1f6f54] hover:underline">
-              <CirclePlay size={16} />免配置试看 · 斜面受力
-            </a>
-            <span className="text-[#526066]">
-              {profile ? "讲自己的题需连接模型" : "本地服务未连接"}
-              <button type="button" onClick={() => open()} className="ml-2 font-semibold text-[#1b4d7e] hover:underline">
-                {profile ? "配置模型" : "重试"}
-              </button>
-            </span>
-          </div>
-        )}
-      </form>
-    </div>
+      <details className="group my-3 text-sm text-[#526066]">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1.5 hover:text-[#1b4d7e]">
+          <SlidersHorizontal size={15} />
+          {grade === "junior" ? "初中物理" : "高中物理"} · {activeLevel.label}
+          <ChevronDown size={15} className="group-open:rotate-180" />
+        </summary>
+        <div className="mt-1 grid grid-cols-2 gap-2 rounded-lg bg-[#f4f7f8] p-3">
+          <label>学段
+            <select className="mt-1 block w-full rounded-md border border-[#d4dbdc] bg-white p-2" value={grade}
+              onChange={e => setGrade(e.target.value as Grade)}>
+              <option value="junior">初中物理</option>
+              <option value="senior">高中物理</option>
+            </select>
+          </label>
+          <label>学生水平
+            <select className="mt-1 block w-full rounded-md border border-[#d4dbdc] bg-white p-2" value={studentLevel}
+              onChange={e => handleSelectLevel(e.target.value as StudentLevel)}>
+              {STUDENT_LEVEL_OPTIONS.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+            </select>
+          </label>
+          <p className="col-span-2 text-xs leading-relaxed">{activeLevel.description}</p>
+        </div>
+      </details>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e3e7e7] pt-4">
+        <p className="min-w-24 flex-1 text-xs leading-relaxed text-[#526066]">
+          {profile === undefined ? "正在读取设置…" : profile === null ? "本地服务未连接，请检查启动窗口。" :
+            profile.configured ? (image ? "图片题需要支持看图的模型。" : "讲解会自动保存在本机。") :
+            "首次讲题需连接 AI。"}
+        </p>
+        <button type="submit" disabled={profile === undefined || processing || submitting || (profile?.configured && !hasQuestion)}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1b4d7e] px-3 py-2.5 text-sm font-medium text-white hover:bg-[#143c63] disabled:cursor-not-allowed disabled:bg-[#627a8e] sm:px-4">
+          {submitting ? <Loader2 className="animate-spin" size={16} /> : <Send size={15} />}
+          {submitting ? "正在打开…" : profile === null ? "重新连接" : profile?.configured ? "开始讲解" : hasQuestion ? "连接 AI 并讲解" : "连接 AI"}
+        </button>
+      </div>
+      {submitError && <p role="alert" className="mt-2 text-sm text-[#b83b2e]">{submitError}</p>}
+    </form>
   );
 }
 

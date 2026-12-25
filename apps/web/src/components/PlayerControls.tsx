@@ -127,7 +127,7 @@ export function PlayerControls({
       ref={rootRef}
       onClick={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 transition-all duration-200 ease-out ${
+      className={`lesson-controls pointer-events-none absolute inset-x-0 bottom-0 z-20 transition-all duration-200 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"
       }`}
     >
@@ -218,8 +218,8 @@ export function PlayerControls({
                   aria-label={voiceEnabled ? "关闭浏览器朗读" : "开启浏览器朗读"}
                   title={
                     voiceEnabled
-                      ? "浏览器本地朗读已开（点击关闭）"
-                      : "开启浏览器本地朗读（在线课默认使用豆包语音）"
+                      ? "关闭浏览器朗读"
+                      : "开启浏览器朗读（部分系统语音需要联网）"
                   }
                   className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition hover:bg-white/15 ${
                     voiceEnabled ? "text-white" : "text-white/65 hover:text-white"
@@ -237,7 +237,7 @@ export function PlayerControls({
               )}
 
               {/* Timecode */}
-              <div className="ml-1 shrink-0 font-mono text-[11px] tabular-nums sm:text-xs">
+              <div className={`ml-1 shrink-0 font-mono text-[11px] tabular-nums sm:text-xs ${onInterrupt ? "max-[419px]:hidden" : "max-[345px]:hidden"}`}>
                 <span className="text-white/95">{formatTime(timeSec)}</span>
                 <span className="mx-1 text-white/40">/</span>
                 <span className="text-white/60">{formatTime(durationSec)}</span>
@@ -439,6 +439,14 @@ export function usePlayerChrome({
   modalOpen: boolean;
 }) {
   const [pointerActive, setPointerActive] = useState(true);
+  const [portrait, setPortrait] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px) and (orientation: portrait)");
+    const sync = () => setPortrait(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const [controlsInteracting, setControlsInteracting] = useState(false);
   const [hudPulse, setHudPulse] = useState<{ kind: "play" | "pause"; key: number } | null>(null);
   const hideTimerRef = useRef<number | null>(null);
@@ -507,7 +515,7 @@ export function usePlayerChrome({
     };
   }, [clearHideTimer]);
 
-  const controlsVisible = !modalOpen && (!playing || pointerActive || controlsInteracting);
+  const controlsVisible = !modalOpen && (portrait || !playing || pointerActive || controlsInteracting);
 
   return {
     controlsVisible,

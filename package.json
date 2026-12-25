@@ -6,9 +6,11 @@
   "scripts": {
     "start": "node scripts/start.mjs",
     "package:local": "node scripts/package.mjs",
+    "package:demo": "node scripts/package-demo.mjs",
     "doctor": "node scripts/start.mjs --doctor",
     "build:local": "node scripts/start.mjs --build",
     "test:browser": "node scripts/smoke.mjs",
+    "test:demo": "node scripts/smoke-demo.mjs",
     "dev": "pnpm --filter @chalkai-physics/web dev",
     "dev:server": "pnpm --filter @chalkai-physics/server dev",
     "dev:all": "pnpm --parallel --filter @chalkai-physics/server --filter @chalkai-physics/web dev",

@@ -94,9 +94,15 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
   const page = await browser.newPage({ baseURL: url, viewport: { width: 1360, height: 920 } });
   const unexpected = [];
+  const sessionErrors = [];
+  const submissions = [];
+  page.on("websocket", socket => socket.on("framesent", ({ payload }) => {
+    const msg = JSON.parse(String(payload));
+    if (msg.type === "session.start") submissions.push(msg.payload);
+  }));
   page.on("websocket", socket => socket.on("framereceived", ({ payload }) => {
     const msg = JSON.parse(String(payload));
-    if (msg.type === "error") console.error("Session error", msg.payload.message);
+    if (msg.type === "error") sessionErrors.push(msg.payload.code);
   }));
   page.on("pageerror", err => unexpected.push(err.message));
   page.on("console", m => { if (m.type() === "error") console.error(m.text().slice(0, 180)); });
@@ -117,36 +123,85 @@ try {
   await page.getByRole("heading", { name: "开源许可" }).waitFor();
   await page.goto("/");
   const button = name => page.getByRole("button", { name, exact: true }).first();
-  await button("配置模型").waitFor();
-  const problem = page.locator("textarea").first();
-  await problem.fill("已知速度和时间，如何计算路程？");
-  await button("开始板书推演").click();
+  const setup = button("连接 AI");
+  const problem = page.getByRole("textbox", { name: "物理题目" });
   const dialog = page.getByRole("dialog");
+  const configureMock = async () => {
+    await dialog.getByLabel("模型服务").selectOption("custom");
+    await dialog.getByLabel("接口地址").fill("http://127.0.0.1:" + port + "/v1");
+    await dialog.getByLabel("主模型", { exact: true }).fill("test-physics");
+  };
+  await setup.waitFor();
+  assert.equal(await page.locator("#catalog a").count(), 12);
+  assert.equal(await page.getByLabel("学段").isVisible(), false);
+  if (process.env.PT_SHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: process.env.PT_SHOTS + "/home.png", animations: "disabled" });
+  }
+  await button("透镜成像").click();
+  assert.equal(await page.getByRole("link", { name: /播放示范课/ }).getAttribute("href"), "/lesson/convex-lens-imaging-10");
+  await button("斜面受力").click();
+  await button("讲知识点").click();
+  await page.getByRole("textbox", { name: "知识点" }).waitFor();
+  await button("讲我的题").click();
+  await page.locator('#problem input[type="file"]').setInputFiles({
+    name: "question.png", mimeType: "image/png", buffer: await problem.screenshot(),
+  });
+  await page.getByAltText("待讲解的题图").waitFor();
+  await button("连接 AI 并讲解").click();
+  await button("关闭设置").click();
+  await button("移除图片").click();
+  await problem.fill("已知速度和时间，如何计算路程？");
+  await button("连接 AI 并讲解").click();
   await dialog.waitFor();
+  assert.ok(await dialog.getByLabel(/API Key/).isVisible());
+  assert.ok(!await dialog.getByLabel("主模型", { exact: true }).isVisible());
+  await dialog.getByLabel("模型服务").selectOption("qwen");
+  assert.match(await dialog.getByRole("link", { name: /如何获取密钥/ }).getAttribute("href"), /aliyun/);
+  await dialog.locator("summary").click();
+  assert.equal(await dialog.getByLabel("主模型", { exact: true }).inputValue(), "qwen3-vl-plus");
+  await dialog.locator("summary").click();
   if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/desktop.png" });
   await page.keyboard.press("Escape");
   assert.match(await problem.inputValue(), /路程/);
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 812 });
     assert.equal(await page.getByRole("banner").evaluate(el => el.scrollWidth <= el.clientWidth), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/home-" + width + ".png", animations: "disabled" });
   }
   await button("设置").click();
   await dialog.waitFor();
   if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/mobile.png" });
   assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  let discoveries = 0;
+  await page.route("**/api/settings/ollama", route => route.fulfill({
+    json: { models: discoveries++ ? ["local-physics:7b"] : [] },
+  }));
   await dialog.getByLabel("模型服务").selectOption("ollama");
+  await dialog.getByText(/还没有模型/).waitFor();
+  await button("刷新列表").click();
+  await dialog.getByLabel("本机模型").waitFor();
+  assert.equal(await dialog.getByLabel("本机模型").inputValue(), "local-physics:7b");
   await button("保存设置").click();
   await dialog.waitFor({ state: "hidden" });
+  assert.equal(submissions.length, 0);
   assert.equal((await (await fetch(url + "/api/health")).json()).llmConfigured, true);
   await page.reload();
+  await page.getByLabel("填入例题").selectOption({ label: "初中杠杆平衡" });
+  assert.match(await problem.inputValue(), /杠杆/);
+  await page.locator("#problem summary").click();
+  assert.equal(await page.getByLabel("学段").inputValue(), "junior");
+  await page.getByLabel("学生水平").selectOption("basic");
+  await problem.fill("");
   await button("设置").click();
   await dialog.getByLabel("模型服务").waitFor();
   assert.equal(await dialog.getByLabel("模型服务").inputValue(), "ollama");
   page.on("dialog", d => d.accept());
   await button("恢复默认").click();
-  await button("配置模型").waitFor();
+  await setup.waitFor();
   await page.setViewportSize({ width: 1360, height: 920 });
-  await page.getByRole("link", { name: "示范微课", exact: true }).first().click();
+  await page.getByRole("link", { name: "播放示范课 · 斜面受力" }).click();
   await page.getByText("经典示范课").first().waitFor();
   await page.locator(".pt-board-svg").first().waitFor({ state: "attached" });
   const progress = page.getByRole("slider", { name: "播放进度" });
@@ -161,23 +216,50 @@ try {
   await page.evaluate(() => document.fonts.ready);
   if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/lesson.png" });
   assert.ok(await page.locator(".pt-board-svg text, .pt-board-svg path").count());
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    const board = await page.locator(".lesson-board").boundingBox();
+    const captions = await page.locator(".lesson-captions").boundingBox();
+    assert.ok(captions.y >= board.y + board.height - 1);
+    if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/lesson-" + width + ".png" });
+  }
+  await page.setViewportSize({ width: 1360, height: 920 });
+  await button("提问").click();
+  await page.getByPlaceholder(/输入哪里没听懂/).fill("为什么物块能保持静止？");
+  await button("连接 AI 并提问").click();
+  await configureMock();
+  await button("保存并提问").click();
+  await page.getByText("根据牛顿第二定律，合力等于质量乘以加速度。", { exact: true }).waitFor();
+  await button("继续听课").click();
+  await button("设置").click();
+  await button("恢复默认").click();
+  await dialog.waitFor({ state: "hidden" });
   await page.goto("/");
+  await setup.waitFor();
   await problem.fill("质量2kg的物体受到6N的合力，求加速度");
-  await button("配置模型").waitFor();
-  await button("开始板书推演").click();
-  await dialog.getByLabel("模型服务").selectOption("custom");
-  await dialog.getByLabel("接口地址").fill("http://127.0.0.1:" + port + "/v1");
-  await dialog.getByLabel("主模型", { exact: true }).fill("test-physics");
+  await button("连接 AI 并讲解").click();
+  await configureMock();
   await button("测试连接").click();
   await dialog.getByText(/主模型已响应/).waitFor();
+  // An unavailable model should leave the question ready for a corrected retry.
+  await dialog.getByLabel("主模型", { exact: true }).fill("unavailable");
   await button("保存并开始讲解").click();
+  await button("检查设置并重试").click();
+  await dialog.getByLabel("主模型", { exact: true }).fill("test-physics");
+  await button("保存并重试").click();
   await page.getByRole("heading", { name: title }).waitFor();
+  assert.equal(submissions.length, 2);
+  for (const submission of submissions) {
+    assert.equal(submission.text, "质量2kg的物体受到6N的合力，求加速度");
+    assert.equal(submission.studentLevel, "basic");
+  }
   await page.getByRole("link", { name: "老师审阅" }).waitFor();
   assert.match(page.url(), /\/lesson\/les_/);
   await page.reload();
   await page.getByRole("heading", { name: title }).waitFor();
   await page.getByRole("link", { name: "老师审阅" }).click();
   await page.getByRole("heading", { name: "老师审阅视图 · " + title }).waitFor();
+  assert.deepEqual(sessionErrors, ["PIPELINE_FAILED"]);
   assert.deepEqual(unexpected, []);
   if (process.env.CHROMIUM_EXECUTABLE_PATH) {
     const pdf = await fetch(url + "/api/lessons/incline-static-01/pdf");
