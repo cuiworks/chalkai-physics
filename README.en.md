@@ -4,7 +4,7 @@
 
 **An AI physics tutor that draws as it teaches.**
 
-[Quick start](#quick-start) · [Your first lesson](#your-first-lesson) · [Data and privacy](#data-and-privacy) · [Troubleshooting](#troubleshooting) · [Development and packaging](#development-and-packaging) · [Community](#community) · [License](#license)
+[Quick start](#quick-start) · [Your first lesson](#your-first-lesson) · [Data and privacy](#data-and-privacy) · [Troubleshooting](#troubleshooting) · [Development and packaging](#development-and-packaging) · [Community](#community) · [Support](#support) · [License](#license)
 
 Type a middle or high school physics problem, paste a screenshot, or pick a topic. ChalkAI Physics draws force diagrams, ray paths, and circuits as it explains the reasoning and works through the equations. Pause to ask about an object on the board, replay a step, or export the lesson as a PDF.
 
@@ -131,6 +131,21 @@ Teachers, students, and developers are welcome. Which step made a problem click 
 - **Contribute.** To add an original lesson, improve a diagram, or fix a bug, read the [contribution guide](CONTRIBUTING.md) (in Chinese) and open a [pull request](https://github.com/cuiworks/chalkai-physics/pulls).
 
 Remove student names, IDs, and API keys before posting. For a security issue, ask for a private contact channel first and keep vulnerability details out of public posts.
+
+## Support
+
+If ChalkAI Physics helped you understand a problem or gave you an idea for a class, you can buy the author a coffee. Contributions are optional and help cover model and speech testing, new lessons, and maintenance.
+
+You can also star the project, share it with a teacher or classmate, or tell us which step in a lesson could be clearer.
+
+<details>
+<summary>Show the WeChat tip code</summary>
+
+<a href="assets/weichat.jpg"><img src="assets/weichat.jpg" alt="WeChat tip code for the author of ChalkAI Physics" width="360"></a>
+
+Scan with WeChat or click the image to view it at full size. You can also open the [support page](SPONSOR.md).
+
+</details>
 
 ## License
 

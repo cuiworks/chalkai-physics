@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-**AI 物理板书老师** · [本地启动](#本地启动) · [开发与打包](#开发与打包) · [欢迎交流](#欢迎交流) · [参与贡献](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+**AI 物理板书老师** · [本地启动](#本地启动) · [开发与打包](#开发与打包) · [欢迎交流](#欢迎交流) · [参与贡献](CONTRIBUTING.md) · [支持项目](#支持项目) · [Apache 2.0](LICENSE)
 
 **边画边讲，让物理看得懂、听得明。**
 
@@ -75,6 +75,21 @@ npm run package:local
 - **参与贡献** · 想补充原创示范课、改进板书或修复问题，可以先读 [贡献指南](CONTRIBUTING.md)，再提交 [Pull Request](https://github.com/cuiworks/chalkai-physics/pulls)。
 
 公开发帖前，请遮住学生姓名、学号和密钥等信息。若发现安全问题，请先询问私下联系方式，避免在公开帖子中披露漏洞细节。
+
+## 支持项目
+
+如果 ChalkAI Physics 帮你看懂了一道物理题，或给你的课堂带来了新灵感，欢迎请作者喝杯咖啡。赞赏完全自愿，用于模型和语音测试、示范课制作与日常维护。
+
+给项目点一颗 Star、分享给老师和同学，或指出一道题里讲得不够清楚的地方，也都是对项目的支持。
+
+<details>
+<summary>用微信赞赏 · 点击展开</summary>
+
+<a href="assets/weichat.jpg"><img src="assets/weichat.jpg" alt="ChalkAI Physics 作者的微信赞赏码" width="360"></a>
+
+用微信扫一扫，或点击图片查看原图。也可以打开[独立赞赏页](SPONSOR.md)。
+
+</details>
 
 ## 开源许可
 
