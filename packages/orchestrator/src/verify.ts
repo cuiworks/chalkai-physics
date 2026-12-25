@@ -1,5 +1,5 @@
 import { create, all } from "mathjs";
-import { isChoiceAnswer, type Solution, type StructuredProblem } from "@chalkaloud/dsl";
+import { isChoiceAnswer, type Solution, type StructuredProblem } from "@chalkai-physics/dsl";
 
 const math = create(all);
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Lesson, Vec2 } from "@chalkaloud/dsl";
+import type { Lesson, Vec2 } from "@chalkai-physics/dsl";
 import {
   bboxOverlaps,
   computeWorldTransform,
@@ -11,7 +11,7 @@ import {
   solveScene,
   type FigureRegistry,
   type LabelCandidate,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import type { LlmClient } from "./llm.js";
 
 export interface LayoutAuditResult {

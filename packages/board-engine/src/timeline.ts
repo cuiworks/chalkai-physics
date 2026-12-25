@@ -1,5 +1,5 @@
-import type { Action, Lesson, Step, StepTiming } from "@chalkaloud/dsl";
-import { estimateLessonTimings } from "@chalkaloud/dsl";
+import type { Action, Lesson, Step, StepTiming } from "@chalkai-physics/dsl";
+import { estimateLessonTimings } from "@chalkai-physics/dsl";
 
 export interface ScheduledAction {
   stepId: string;

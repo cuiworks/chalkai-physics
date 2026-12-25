@@ -1,5 +1,5 @@
 {
-  "name": "@chalkaloud/pack-kinematics",
+  "name": "@chalkai-physics/pack-kinematics",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -13,9 +13,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chalkaloud/board-engine": "workspace:*",
-    "@chalkaloud/dsl": "workspace:*",
-    "@chalkaloud/pack-core": "workspace:*",
+    "@chalkai-physics/board-engine": "workspace:*",
+    "@chalkai-physics/dsl": "workspace:*",
+    "@chalkai-physics/pack-core": "workspace:*",
     "zod": "^3.24.2"
   }
 }

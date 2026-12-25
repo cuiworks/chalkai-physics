@@ -11,15 +11,15 @@ import {
   type Step,
   type StepTiming,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import type { VerificationResult } from "@chalkaloud/orchestrator";
-import { parseMp3DurationMs } from "@chalkaloud/volc";
+} from "@chalkai-physics/dsl";
+import type { VerificationResult } from "@chalkai-physics/orchestrator";
+import { parseMp3DurationMs } from "@chalkai-physics/volc";
 
 // Keep upgrades on the existing database without moving the SQLite WAL or sidecar files.
 export function defaultDatabasePath(dataDir: string): string {
-  const current = path.join(dataDir, "chalkaloud.db");
-  const legacy = path.join(dataDir, "physics_teacher.db");
-  return !fs.existsSync(current) && fs.existsSync(legacy) ? legacy : current;
+  const candidates = ["chalkai-physics.db", "chalkaloud.db", "physics_teacher.db"]
+    .map(name => path.join(dataDir, name));
+  return candidates.find(file => fs.existsSync(file)) ?? candidates[0];
 }
 
 function rescaleStepTiming(

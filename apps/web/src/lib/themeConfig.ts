@@ -1,4 +1,4 @@
-import type { ThemeName } from "@chalkaloud/board-engine";
+import type { ThemeName } from "@chalkai-physics/board-engine";
 
 const VALID_THEMES: ThemeName[] = ["whiteboard", "blackboard", "textbook"];
 

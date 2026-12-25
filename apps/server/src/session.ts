@@ -12,10 +12,10 @@ import {
   type StageUsageEntry,
   type StepTiming,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import type { FigureRegistry } from "@chalkaloud/board-engine";
-import { LessonOrchestrator, type LlmClient } from "@chalkaloud/orchestrator";
-import type { DoubaoTtsClient } from "@chalkaloud/volc";
+} from "@chalkai-physics/dsl";
+import type { FigureRegistry } from "@chalkai-physics/board-engine";
+import { LessonOrchestrator, type LlmClient } from "@chalkai-physics/orchestrator";
+import type { DoubaoTtsClient } from "@chalkai-physics/volc";
 import {
   emptyUsage,
   lessonNeedsAudioRepair,

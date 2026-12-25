@@ -5,14 +5,14 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import fastifyStatic from "@fastify/static";
 import websocket from "@fastify/websocket";
-import { FigureRegistry } from "@chalkaloud/board-engine";
-import { corePack } from "@chalkaloud/pack-core";
-import { mechanicsPack } from "@chalkaloud/pack-mechanics";
-import { kinematicsPack } from "@chalkaloud/pack-kinematics";
-import { electricityPack } from "@chalkaloud/pack-electricity";
-import { electromagnetismPack } from "@chalkaloud/pack-electromagnetism";
-import { opticsPack } from "@chalkaloud/pack-optics";
-import { thermalWavesPack } from "@chalkaloud/pack-thermal-waves";
+import { FigureRegistry } from "@chalkai-physics/board-engine";
+import { corePack } from "@chalkai-physics/pack-core";
+import { mechanicsPack } from "@chalkai-physics/pack-mechanics";
+import { kinematicsPack } from "@chalkai-physics/pack-kinematics";
+import { electricityPack } from "@chalkai-physics/pack-electricity";
+import { electromagnetismPack } from "@chalkai-physics/pack-electromagnetism";
+import { opticsPack } from "@chalkai-physics/pack-optics";
+import { thermalWavesPack } from "@chalkai-physics/pack-thermal-waves";
 import { installLocalRoutes, LocalSettings } from "./settings.js";
 import { LessonJobManager } from "./jobs.js";
 import { ensureBuiltinSampleInStore, loadBuiltinSamples } from "./samples.js";
@@ -194,7 +194,7 @@ app.addHook("onClose", async () => {
 
 const host = process.env.PT_CONTAINER === "1" ? "0.0.0.0" : "127.0.0.1";
 const address = await app.listen({ port, host });
-console.log("ChalkAloud 已就绪 " + address);
+console.log("ChalkAI Physics 已就绪 " + address);
 process.send?.({ ready: true, address });
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => void app.close());

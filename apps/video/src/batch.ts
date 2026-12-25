@@ -11,19 +11,19 @@ import {
   type LessonUsageMetrics,
   type StepTiming,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import { FigureRegistry, type ThemeName } from "@chalkaloud/board-engine";
-import { corePack } from "@chalkaloud/pack-core";
-import { mechanicsPack } from "@chalkaloud/pack-mechanics";
-import { kinematicsPack } from "@chalkaloud/pack-kinematics";
-import { electricityPack } from "@chalkaloud/pack-electricity";
-import { electromagnetismPack } from "@chalkaloud/pack-electromagnetism";
-import { opticsPack } from "@chalkaloud/pack-optics";
-import { thermalWavesPack } from "@chalkaloud/pack-thermal-waves";
-import { OpenAiLlmClient, type VerificationResult } from "@chalkaloud/orchestrator";
-import { DoubaoTtsClient } from "@chalkaloud/volc";
-import { computeProblemHash, LessonStore, type StoredLesson } from "@chalkaloud/server/store";
-import { lessonNeedsAudioRepair, LessonJobManager } from "@chalkaloud/server/jobs";
+} from "@chalkai-physics/dsl";
+import { FigureRegistry, type ThemeName } from "@chalkai-physics/board-engine";
+import { corePack } from "@chalkai-physics/pack-core";
+import { mechanicsPack } from "@chalkai-physics/pack-mechanics";
+import { kinematicsPack } from "@chalkai-physics/pack-kinematics";
+import { electricityPack } from "@chalkai-physics/pack-electricity";
+import { electromagnetismPack } from "@chalkai-physics/pack-electromagnetism";
+import { opticsPack } from "@chalkai-physics/pack-optics";
+import { thermalWavesPack } from "@chalkai-physics/pack-thermal-waves";
+import { OpenAiLlmClient, type VerificationResult } from "@chalkai-physics/orchestrator";
+import { DoubaoTtsClient } from "@chalkai-physics/volc";
+import { computeProblemHash, LessonStore, type StoredLesson } from "@chalkai-physics/server/store";
+import { lessonNeedsAudioRepair, LessonJobManager } from "@chalkai-physics/server/jobs";
 import type { AudioTrack } from "./audio.js";
 import { VideoRenderer, type ExportLessonInput, type ExportOptions, type ExportResult } from "./exporter.js";
 import type { BrandInfo } from "./payload.js";

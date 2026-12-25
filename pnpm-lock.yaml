@@ -8,34 +8,34 @@ importers:
 
   .:
     devDependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:packages/board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:packages/dsl
-      '@chalkaloud/orchestrator':
+      '@chalkai-physics/orchestrator':
         specifier: workspace:*
         version: link:packages/orchestrator
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:packages/packs/core
-      '@chalkaloud/pack-electricity':
+      '@chalkai-physics/pack-electricity':
         specifier: workspace:*
         version: link:packages/packs/electricity
-      '@chalkaloud/pack-electromagnetism':
+      '@chalkai-physics/pack-electromagnetism':
         specifier: workspace:*
         version: link:packages/packs/electromagnetism
-      '@chalkaloud/pack-kinematics':
+      '@chalkai-physics/pack-kinematics':
         specifier: workspace:*
         version: link:packages/packs/kinematics
-      '@chalkaloud/pack-mechanics':
+      '@chalkai-physics/pack-mechanics':
         specifier: workspace:*
         version: link:packages/packs/mechanics
-      '@chalkaloud/pack-optics':
+      '@chalkai-physics/pack-optics':
         specifier: workspace:*
         version: link:packages/packs/optics
-      '@chalkaloud/pack-thermal-waves':
+      '@chalkai-physics/pack-thermal-waves':
         specifier: workspace:*
         version: link:packages/packs/thermal-waves
       '@types/node':
@@ -71,37 +71,37 @@ importers:
       '@fontsource/noto-serif-sc':
         specifier: ^5.3.1
         version: 5.3.1
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../packages/board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../packages/dsl
-      '@chalkaloud/orchestrator':
+      '@chalkai-physics/orchestrator':
         specifier: workspace:*
         version: link:../../packages/orchestrator
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../../packages/packs/core
-      '@chalkaloud/pack-electricity':
+      '@chalkai-physics/pack-electricity':
         specifier: workspace:*
         version: link:../../packages/packs/electricity
-      '@chalkaloud/pack-electromagnetism':
+      '@chalkai-physics/pack-electromagnetism':
         specifier: workspace:*
         version: link:../../packages/packs/electromagnetism
-      '@chalkaloud/pack-kinematics':
+      '@chalkai-physics/pack-kinematics':
         specifier: workspace:*
         version: link:../../packages/packs/kinematics
-      '@chalkaloud/pack-mechanics':
+      '@chalkai-physics/pack-mechanics':
         specifier: workspace:*
         version: link:../../packages/packs/mechanics
-      '@chalkaloud/pack-optics':
+      '@chalkai-physics/pack-optics':
         specifier: workspace:*
         version: link:../../packages/packs/optics
-      '@chalkaloud/pack-thermal-waves':
+      '@chalkai-physics/pack-thermal-waves':
         specifier: workspace:*
         version: link:../../packages/packs/thermal-waves
-      '@chalkaloud/volc':
+      '@chalkai-physics/volc':
         specifier: workspace:*
         version: link:../../packages/volc
       dotenv:
@@ -135,40 +135,40 @@ importers:
       '@fontsource/noto-serif-sc':
         specifier: ^5.3.1
         version: 5.3.1
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../packages/board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../packages/dsl
-      '@chalkaloud/orchestrator':
+      '@chalkai-physics/orchestrator':
         specifier: workspace:*
         version: link:../../packages/orchestrator
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../../packages/packs/core
-      '@chalkaloud/pack-electricity':
+      '@chalkai-physics/pack-electricity':
         specifier: workspace:*
         version: link:../../packages/packs/electricity
-      '@chalkaloud/pack-electromagnetism':
+      '@chalkai-physics/pack-electromagnetism':
         specifier: workspace:*
         version: link:../../packages/packs/electromagnetism
-      '@chalkaloud/pack-kinematics':
+      '@chalkai-physics/pack-kinematics':
         specifier: workspace:*
         version: link:../../packages/packs/kinematics
-      '@chalkaloud/pack-mechanics':
+      '@chalkai-physics/pack-mechanics':
         specifier: workspace:*
         version: link:../../packages/packs/mechanics
-      '@chalkaloud/pack-optics':
+      '@chalkai-physics/pack-optics':
         specifier: workspace:*
         version: link:../../packages/packs/optics
-      '@chalkaloud/pack-thermal-waves':
+      '@chalkai-physics/pack-thermal-waves':
         specifier: workspace:*
         version: link:../../packages/packs/thermal-waves
-      '@chalkaloud/server':
+      '@chalkai-physics/server':
         specifier: workspace:*
         version: link:../server
-      '@chalkaloud/volc':
+      '@chalkai-physics/volc':
         specifier: workspace:*
         version: link:../../packages/volc
       dotenv:
@@ -196,31 +196,31 @@ importers:
       '@fontsource/noto-serif-sc':
         specifier: ^5.3.1
         version: 5.3.1
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../packages/board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../packages/dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../../packages/packs/core
-      '@chalkaloud/pack-electricity':
+      '@chalkai-physics/pack-electricity':
         specifier: workspace:*
         version: link:../../packages/packs/electricity
-      '@chalkaloud/pack-electromagnetism':
+      '@chalkai-physics/pack-electromagnetism':
         specifier: workspace:*
         version: link:../../packages/packs/electromagnetism
-      '@chalkaloud/pack-kinematics':
+      '@chalkai-physics/pack-kinematics':
         specifier: workspace:*
         version: link:../../packages/packs/kinematics
-      '@chalkaloud/pack-mechanics':
+      '@chalkai-physics/pack-mechanics':
         specifier: workspace:*
         version: link:../../packages/packs/mechanics
-      '@chalkaloud/pack-optics':
+      '@chalkai-physics/pack-optics':
         specifier: workspace:*
         version: link:../../packages/packs/optics
-      '@chalkaloud/pack-thermal-waves':
+      '@chalkai-physics/pack-thermal-waves':
         specifier: workspace:*
         version: link:../../packages/packs/thermal-waves
       lucide-react:
@@ -260,7 +260,7 @@ importers:
 
   packages/board-engine:
     dependencies:
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../dsl
       gsap:
@@ -284,10 +284,10 @@ importers:
 
   packages/orchestrator:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../dsl
       mathjs:
@@ -302,10 +302,10 @@ importers:
 
   packages/packs/core:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
       zod:
@@ -314,13 +314,13 @@ importers:
 
   packages/packs/electricity:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -329,13 +329,13 @@ importers:
 
   packages/packs/electromagnetism:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -344,13 +344,13 @@ importers:
 
   packages/packs/kinematics:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -359,13 +359,13 @@ importers:
 
   packages/packs/mechanics:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -374,13 +374,13 @@ importers:
 
   packages/packs/optics:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -389,13 +389,13 @@ importers:
 
   packages/packs/thermal-waves:
     dependencies:
-      '@chalkaloud/board-engine':
+      '@chalkai-physics/board-engine':
         specifier: workspace:*
         version: link:../../board-engine
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../../dsl
-      '@chalkaloud/pack-core':
+      '@chalkai-physics/pack-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -404,7 +404,7 @@ importers:
 
   packages/volc:
     dependencies:
-      '@chalkaloud/dsl':
+      '@chalkai-physics/dsl':
         specifier: workspace:*
         version: link:../dsl
 

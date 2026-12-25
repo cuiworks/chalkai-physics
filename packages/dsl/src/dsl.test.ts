@@ -11,7 +11,7 @@ import {
   hasMeaningfulNumericVerification,
 } from "./index.js";
 
-describe("@chalkaloud/dsl", () => {
+describe("@chalkai-physics/dsl", () => {
   it("extracts cues and strips markers cleanly", () => {
     const res = parseCues("重力[[g]]向下，支持力[[n]]垂直斜面。");
     expect(res.plainText).toBe("重力向下，支持力垂直斜面。");

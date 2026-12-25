@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Vec2Schema, type Vec2 } from "@chalkaloud/dsl";
+import { Vec2Schema, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   bboxFromPoints,
@@ -10,8 +10,8 @@ import {
   type Anchor,
   type DrawPart,
   type FigurePlugin,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts, buildHatchParts } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts, buildHatchParts } from "@chalkai-physics/pack-core";
 
 export const rayDiagramPlugin: FigurePlugin = {
   type: "opt.rayDiagram",

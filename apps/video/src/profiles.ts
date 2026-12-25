@@ -1,4 +1,4 @@
-import type { BoardLayout } from "@chalkaloud/dsl";
+import type { BoardLayout } from "@chalkai-physics/dsl";
 
 export type VideoFormat = "vertical" | "landscape";
 

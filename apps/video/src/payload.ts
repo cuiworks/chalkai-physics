@@ -1,5 +1,5 @@
-import type { Lesson, Phase, StepTiming } from "@chalkaloud/dsl";
-import type { ThemeName } from "@chalkaloud/board-engine";
+import type { Lesson, Phase, StepTiming } from "@chalkai-physics/dsl";
+import type { ThemeName } from "@chalkai-physics/board-engine";
 import type { VideoProfile } from "./profiles.js";
 import type { SubtitleCue } from "./subtitles.js";
 

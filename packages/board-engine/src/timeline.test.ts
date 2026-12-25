@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Lesson, StepTiming } from "@chalkaloud/dsl";
+import type { Lesson, StepTiming } from "@chalkai-physics/dsl";
 import { compileTimelinePlan } from "./timeline.js";
 
 describe("compileTimelinePlan ask checkpoint scheduling", () => {

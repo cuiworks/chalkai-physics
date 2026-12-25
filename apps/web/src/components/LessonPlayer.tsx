@@ -11,7 +11,7 @@ import {
   FileText,
   X,
 } from "lucide-react";
-import type { Lesson, StepTiming } from "@chalkaloud/dsl";
+import type { Lesson, StepTiming } from "@chalkai-physics/dsl";
 import {
   createBoard,
   THEMES,
@@ -19,7 +19,7 @@ import {
   type CheckpointEvent,
   type ThemeName,
   type TimelinePlan,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import { getRegistry } from "@/lib/registry";
 import { PHASE_LABELS, SAMPLE_LESSONS } from "@/lib/sampleLessons";
 import { ALLOW_THEME_SWITCH, INITIAL_BOARD_THEME } from "@/lib/themeConfig";

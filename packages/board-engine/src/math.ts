@@ -1,4 +1,4 @@
-import type { Vec2 } from "@chalkaloud/dsl";
+import type { Vec2 } from "@chalkai-physics/dsl";
 
 export interface BBox {
   minX: number;

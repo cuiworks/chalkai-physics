@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Grade, PluginValidationHooks, ValidationIssue, Lesson } from "@chalkaloud/dsl";
+import type { Grade, PluginValidationHooks, ValidationIssue, Lesson } from "@chalkai-physics/dsl";
 import type { FigurePlugin } from "./types.js";
 import { solveScene } from "./scene.js";
 

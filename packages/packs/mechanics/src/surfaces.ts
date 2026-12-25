@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   bboxFromPoints,
@@ -13,8 +13,8 @@ import {
   type Anchor,
   type DrawPart,
   type FigurePlugin,
-} from "@chalkaloud/board-engine";
-import { buildHatchParts, buildRightAnglePart } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildHatchParts, buildRightAnglePart } from "@chalkai-physics/pack-core";
 
 export const groundPlugin: FigurePlugin = {
   type: "mech.ground",

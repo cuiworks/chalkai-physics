@@ -1,4 +1,4 @@
-import type { Lesson, Step, Vec2 } from "@chalkaloud/dsl";
+import type { Lesson, Step, Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   degToRad,

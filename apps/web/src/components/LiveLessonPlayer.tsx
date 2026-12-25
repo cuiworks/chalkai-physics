@@ -31,7 +31,7 @@ import {
   type Step,
   type StepTiming,
   type StudentLevel,
-} from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
 import {
   createBoard,
   THEMES,
@@ -39,7 +39,7 @@ import {
   type CheckpointEvent,
   type ThemeName,
   type TimelinePlan,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import { getRegistry } from "@/lib/registry";
 import { PHASE_LABELS, SAMPLE_LESSONS } from "@/lib/sampleLessons";
 import { StepAudioClock } from "@/lib/audioClock";
@@ -119,7 +119,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const [resolvedLessonId, setResolvedLessonId] = useState<string>(lessonId);
-  const [title, setTitle] = useState<string>("ChalkAloud · 物理讲解");
+  const [title, setTitle] = useState<string>("ChalkAI Physics · 物理讲解");
   const [meta, setMeta] = useState<LessonMeta | null>(null);
   const [studentLevel, setStudentLevel] = useState<StudentLevel>("standard");
   const [sourceText, setSourceText] = useState<string>("");
@@ -348,7 +348,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
     setLiveElapsedMs(0);
     setUploadedImage(null);
     setSourceText("");
-    setTitle(builtinSample?.title ?? "ChalkAloud · 物理讲解");
+    setTitle(builtinSample?.title ?? "ChalkAI Physics · 物理讲解");
     setStage("connecting");
     setStageDetail(builtinSample ? "正在加载示范微课与语音..." : "正在连接讲解服务...");
 
@@ -511,7 +511,7 @@ export function LiveLessonPlayer({ lessonId }: { lessonId: string }) {
           loadOfflineBuiltinSample();
           return;
         }
-        setErrorMsg(`无法连接到后端服务 ${wsUrl}，请重新启动本地 ChalkAloud。`);
+        setErrorMsg(`无法连接到后端服务 ${wsUrl}，请重新启动本地 ChalkAI Physics。`);
       };
 
       ws.onmessage = (event) => {

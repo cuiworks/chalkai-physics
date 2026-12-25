@@ -1,5 +1,5 @@
 import rough from "roughjs";
-import type { BoardLayout, EmphasizeStyle, RegionName, StyleColor, Vec2 } from "@chalkaloud/dsl";
+import type { BoardLayout, EmphasizeStyle, RegionName, StyleColor, Vec2 } from "@chalkai-physics/dsl";
 import { hashString, type BBox } from "./math.js";
 import { renderLatexToSvg } from "./mathjax.js";
 import {

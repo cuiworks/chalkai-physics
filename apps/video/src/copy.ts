@@ -1,5 +1,5 @@
-import type { Lesson, LessonUsageMetrics } from "@chalkaloud/dsl";
-import type { VerificationResult } from "@chalkaloud/orchestrator";
+import type { Lesson, LessonUsageMetrics } from "@chalkai-physics/dsl";
+import type { VerificationResult } from "@chalkai-physics/orchestrator";
 import type { BrandInfo, CoverOptions } from "./payload.js";
 
 const DOMAIN_LABELS: Record<string, string> = {

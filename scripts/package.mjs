@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
 const require = createRequire(path.resolve("apps/server/package.json"));
 const windows = process.platform === "win32";
-const target = path.resolve("dist", "ChalkAloud-" + process.platform + "-" + process.arch);
+const target = path.resolve("dist", "chalkai-physics-" + process.platform + "-" + process.arch);
 const container = process.argv.includes("--container");
 if (fs.existsSync(path.join(target, "data"))) {
   throw new Error("目标目录含本地用户数据，请先移走原发行包。");
@@ -43,7 +43,7 @@ if (!container) {
   copy(process.execPath, windows ? "runtime/node.exe" : "runtime/node");
   copy(windows ? "start.cmd" : "start.command");
   fs.writeFileSync(path.join(stage, "使用说明.txt"), [
-    "ChalkAloud · 本机版",
+    "ChalkAI Physics · 本机版",
     "",
     "请把整个压缩包解压到可写目录，双击 " + (windows ? "start.cmd" : "start.command") + " 启动。",
     "保留启动窗口。浏览器没有自动打开时，请复制窗口中的本机地址。按 Ctrl+C 停止。",

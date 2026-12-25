@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type Vec2 } from "@chalkai-physics/dsl";
 import {
   bboxFromPoints,
   lerpVec,
@@ -7,8 +7,8 @@ import {
   type DrawPart,
   type FigurePlugin,
   type SceneCtx,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts } from "@chalkai-physics/pack-core";
 import { buildCircuitSymbolParts, type CircuitCompKind } from "./symbols.js";
 
 const CompKindSchema = z.enum([

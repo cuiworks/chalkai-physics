@@ -5,13 +5,13 @@ import {
   DEFAULT_BOARD_LAYOUT,
   type Grade,
   type Lesson,
-} from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
 import {
   createBoard,
   THEMES,
   type BoardController,
   type ThemeName,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import { getRegistry } from "@/lib/registry";
 import { ALLOW_THEME_SWITCH, INITIAL_BOARD_THEME } from "@/lib/themeConfig";
 

@@ -12,7 +12,7 @@ import {
   X,
   GraduationCap,
 } from "lucide-react";
-import type { Grade, LessonMode, StudentLevel } from "@chalkaloud/dsl";
+import type { Grade, LessonMode, StudentLevel } from "@chalkai-physics/dsl";
 import { compressImageToDataUrl, type CompressedImage } from "@/lib/imageCompress";
 import { getServerHttpUrl, resolveAudioUrl } from "@/lib/serverEndpoints";
 import {

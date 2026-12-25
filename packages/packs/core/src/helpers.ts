@@ -1,4 +1,4 @@
-import type { StyleColor, Vec2 } from "@chalkaloud/dsl";
+import type { StyleColor, Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   dist,
@@ -9,7 +9,7 @@ import {
   scale,
   sub,
   type DrawPart,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 
 export function buildArrowParts(
   from: Vec2,

@@ -1,5 +1,5 @@
 {
-  "name": "@chalkaloud/volc",
+  "name": "@chalkai-physics/volc",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -13,6 +13,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chalkaloud/dsl": "workspace:*"
+    "@chalkai-physics/dsl": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   angleOf,
@@ -11,8 +11,8 @@ import {
   type DrawPart,
   type FigurePlugin,
   type SceneCtx,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts, buildHatchParts, buildRightAnglePart } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts, buildHatchParts, buildRightAnglePart } from "@chalkai-physics/pack-core";
 
 function solveProjectileFlight(
   y0: number,

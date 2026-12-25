@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import type { Lesson, StepTiming } from "@chalkaloud/dsl";
+import type { Lesson, StepTiming } from "@chalkai-physics/dsl";
 import { SvgBoardRenderer } from "./renderer.js";
 import { createBoard } from "./player.js";
 import { FigureRegistry } from "./registry.js";

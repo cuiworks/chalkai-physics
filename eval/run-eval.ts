@@ -2,20 +2,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
-import { validateLesson, type Grade, type Lesson } from "@chalkaloud/dsl";
-import { FigureRegistry } from "@chalkaloud/board-engine";
-import { corePack } from "@chalkaloud/pack-core";
-import { mechanicsPack } from "@chalkaloud/pack-mechanics";
-import { kinematicsPack } from "@chalkaloud/pack-kinematics";
-import { electricityPack } from "@chalkaloud/pack-electricity";
-import { electromagnetismPack } from "@chalkaloud/pack-electromagnetism";
-import { opticsPack } from "@chalkaloud/pack-optics";
-import { thermalWavesPack } from "@chalkaloud/pack-thermal-waves";
+import { validateLesson, type Grade, type Lesson } from "@chalkai-physics/dsl";
+import { FigureRegistry } from "@chalkai-physics/board-engine";
+import { corePack } from "@chalkai-physics/pack-core";
+import { mechanicsPack } from "@chalkai-physics/pack-mechanics";
+import { kinematicsPack } from "@chalkai-physics/pack-kinematics";
+import { electricityPack } from "@chalkai-physics/pack-electricity";
+import { electromagnetismPack } from "@chalkai-physics/pack-electromagnetism";
+import { opticsPack } from "@chalkai-physics/pack-optics";
+import { thermalWavesPack } from "@chalkai-physics/pack-thermal-waves";
 import {
   auditLessonLayout,
   LessonOrchestrator,
   OpenAiLlmClient,
-} from "@chalkaloud/orchestrator";
+} from "@chalkai-physics/orchestrator";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -105,7 +105,7 @@ async function runLiveEval(registry: FigureRegistry, domain?: string, limit?: nu
   if (limit && Number.isFinite(limit)) problems = problems.slice(0, limit);
 
   const orch = new LessonOrchestrator(llm, registry);
-  console.log(`\n=== ChalkAloud Eval (${problems.length} problems) ===\n`);
+  console.log(`\n=== ChalkAI Physics Eval (${problems.length} problems) ===\n`);
 
   let verifyPassed = 0;
   let answerMatched = 0;

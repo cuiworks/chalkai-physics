@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Activity, ChevronDown, ChevronUp, Clock, Cpu, Volume2 } from "lucide-react";
-import type { LessonUsageMetrics } from "@chalkaloud/dsl";
+import type { LessonUsageMetrics } from "@chalkai-physics/dsl";
 import { formatDurationMs, formatTokens } from "@/lib/usageMetrics";
 
 interface UsageMetricsStripProps {

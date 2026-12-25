@@ -1,4 +1,4 @@
-# 参与 ChalkAloud
+# 参与 ChalkAI Physics
 
 欢迎改进讲解、修正物理错误、补充示范课或解决本地运行问题。启动方式见 [README](README.md#本地启动)。
 

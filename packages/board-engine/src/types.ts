@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Grade, StyleColor, Vec2 } from "@chalkaloud/dsl";
+import type { Grade, StyleColor, Vec2 } from "@chalkai-physics/dsl";
 import type { BBox } from "./math.js";
 
 export type Anchor =

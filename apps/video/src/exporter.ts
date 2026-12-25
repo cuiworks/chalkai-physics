@@ -9,9 +9,9 @@ import {
   type Lesson,
   type LessonUsageMetrics,
   type StepTiming,
-} from "@chalkaloud/dsl";
-import type { ThemeName } from "@chalkaloud/board-engine";
-import type { VerificationResult } from "@chalkaloud/orchestrator";
+} from "@chalkai-physics/dsl";
+import type { ThemeName } from "@chalkai-physics/board-engine";
+import type { VerificationResult } from "@chalkai-physics/orchestrator";
 import { buildAudioMixArgs, type AudioTrack } from "./audio.js";
 import { getBrowserBundle } from "./bundle.js";
 import { resolveChromiumExecutable } from "./chromium.js";

@@ -18,13 +18,13 @@ import {
   type Step,
   type StructuredProblem,
   type StudentLevel,
-} from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
 import {
   detectStepFigureOverlaps,
   extractObjectSpecs,
   solveSpecs,
   type FigureRegistry,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import type { LlmCallUsage, LlmClient } from "./llm.js";
 import { NdjsonStreamParser } from "./ndjson.js";
 import {

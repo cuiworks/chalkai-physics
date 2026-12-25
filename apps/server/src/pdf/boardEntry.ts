@@ -7,15 +7,15 @@ import {
   FigureRegistry,
   setBoardSize,
   type ThemeName,
-} from "@chalkaloud/board-engine";
-import type { Lesson } from "@chalkaloud/dsl";
-import { corePack } from "@chalkaloud/pack-core";
-import { mechanicsPack } from "@chalkaloud/pack-mechanics";
-import { kinematicsPack } from "@chalkaloud/pack-kinematics";
-import { electricityPack } from "@chalkaloud/pack-electricity";
-import { electromagnetismPack } from "@chalkaloud/pack-electromagnetism";
-import { opticsPack } from "@chalkaloud/pack-optics";
-import { thermalWavesPack } from "@chalkaloud/pack-thermal-waves";
+} from "@chalkai-physics/board-engine";
+import type { Lesson } from "@chalkai-physics/dsl";
+import { corePack } from "@chalkai-physics/pack-core";
+import { mechanicsPack } from "@chalkai-physics/pack-mechanics";
+import { kinematicsPack } from "@chalkai-physics/pack-kinematics";
+import { electricityPack } from "@chalkai-physics/pack-electricity";
+import { electromagnetismPack } from "@chalkai-physics/pack-electromagnetism";
+import { opticsPack } from "@chalkai-physics/pack-optics";
+import { thermalWavesPack } from "@chalkai-physics/pack-thermal-waves";
 
 interface PdfBoardApi {
   captureSnapshots(lesson: Lesson, theme: ThemeName): Promise<Record<string, string>>;

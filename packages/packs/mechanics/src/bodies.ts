@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   bboxFromPoints,
@@ -12,7 +12,7 @@ import {
   type DrawPart,
   type FigurePlugin,
   type SceneCtx,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 
 function hasCjk(text: string): boolean {
   return /[\u2e80-\u9fff\uff00-\uffef]/.test(text);

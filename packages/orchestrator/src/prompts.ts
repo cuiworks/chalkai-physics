@@ -9,8 +9,8 @@ import {
   type Step,
   type StructuredProblem,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import type { FigureRegistry } from "@chalkaloud/board-engine";
+} from "@chalkai-physics/dsl";
+import type { FigureRegistry } from "@chalkai-physics/board-engine";
 
 export const LessonPlanSchema = z.object({
   title: z.string(),

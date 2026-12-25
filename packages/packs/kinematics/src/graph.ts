@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkai-physics/dsl";
 import {
   bboxFromPoints,
   type Anchor,
   type DrawPart,
   type FigurePlugin,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts } from "@chalkai-physics/pack-core";
 
 const GraphSegmentSchema = z.object({
   t0: z.number(),

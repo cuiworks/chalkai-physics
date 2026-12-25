@@ -16,10 +16,10 @@ if (process.argv[2]) {
   assert.ok(fs.existsSync(path.join(root, "使用说明.txt")));
   const read = file => fs.readFileSync(path.join(root, file), "utf8");
   assert.match(read("LICENSE"), /Version 2.0, January 2004/);
-  assert.match(read("NOTICE"), /ChalkAloud/);
+  assert.match(read("NOTICE"), /ChalkAI Physics/);
   assert.match(read("runtime/LICENSE"), /Node.js/);
   for (const doc of ["CONTENT_LICENSE.md", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md"]) {
-    assert.ok(read(doc).includes("ChalkAloud"), doc);
+    assert.ok(read(doc).includes("ChalkAI Physics"), doc);
   }
   const licenses = read("THIRD_PARTY_LICENSES.txt");
   for (const name of ["react@", "mathjax-full@", "fastify@", "gsap.com/standard-license", "CSSPlugin", "SIL OPEN FONT LICENSE"]) {
@@ -107,8 +107,9 @@ try {
   });
   page.setDefaultTimeout(10000);
   await page.goto("/");
-  assert.match(await page.title(), /ChalkAloud/);
-  await page.getByRole("banner").getByText("ChalkAloud", { exact: true }).waitFor();
+  assert.match(await page.title(), /ChalkAI Physics/);
+  await page.getByRole("banner").getByText("ChalkAI Physics", { exact: true }).waitFor();
+  await page.getByRole("heading", { name: "边画边讲，让物理看得懂、听得明。" }).waitFor();
   await page.getByRole("link", { name: "开源许可" }).click();
   await page.getByRole("heading", { name: "开源许可" }).waitFor();
   assert.match(await page.locator("main").textContent(), /Version 2.0, January 2004/);
@@ -125,8 +126,10 @@ try {
   if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/desktop.png" });
   await page.keyboard.press("Escape");
   assert.match(await problem.inputValue(), /路程/);
-  await page.setViewportSize({ width: 375, height: 812 });
-  assert.equal(await page.getByRole("banner").evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    assert.equal(await page.getByRole("banner").evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  }
   await button("设置").click();
   await dialog.waitFor();
   if (process.env.PT_SHOTS) await page.screenshot({ path: process.env.PT_SHOTS + "/mobile.png" });

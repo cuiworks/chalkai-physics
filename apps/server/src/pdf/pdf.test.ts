@@ -1,11 +1,11 @@
 import { afterAll, describe, it, expect } from "vitest";
-import { DEFAULT_BOARD_LAYOUT, type Lesson } from "@chalkaloud/dsl";
+import { DEFAULT_BOARD_LAYOUT, type Lesson } from "@chalkai-physics/dsl";
 import { loadBuiltinSamples } from "../samples.js";
 import { closePdfBrowser, resolveChromiumExecutable } from "./chromium.js";
 import { exportLessonPdf, parsePdfTheme, sanitizePdfFilename } from "./exporter.js";
 import { buildLessonPdfHtml } from "./html.js";
 
-describe("@chalkaloud/server PDF export", () => {
+describe("@chalkai-physics/server PDF export", () => {
   afterAll(async () => {
     await closePdfBrowser();
   });

@@ -2,13 +2,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Lesson, StepTiming } from "@chalkaloud/dsl";
+import type { Lesson, StepTiming } from "@chalkai-physics/dsl";
 import {
   DEFAULT_BOARD_HEIGHT,
   DEFAULT_BOARD_WIDTH,
   RegionLayouter,
   setBoardSize,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import { buildAudioMixArgs } from "./audio.js";
 import { parseBatchFile, slugify } from "./batch.js";
 import { formatPublishMarkdown, generatePublishCopy } from "./copy.js";

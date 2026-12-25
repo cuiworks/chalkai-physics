@@ -3,26 +3,30 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it, expect } from "vitest";
-import { DEFAULT_BOARD_LAYOUT } from "@chalkaloud/dsl";
+import { DEFAULT_BOARD_LAYOUT } from "@chalkai-physics/dsl";
 import { computeProblemHash, defaultDatabasePath, LessonStore } from "./store.js";
 
-it("uses ChalkAloud for new installations and reopens existing databases without moving them", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chalkaloud-db-"));
-  const current = path.join(dir, "chalkaloud.db");
+it("uses ChalkAI Physics for new installations and preserves both previous database names", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "chalkai-physics-db-"));
+  const current = path.join(dir, "chalkai-physics.db");
+  const previous = path.join(dir, "chalkaloud.db");
   const legacy = path.join(dir, "physics_teacher.db");
   try {
     expect(defaultDatabasePath(dir)).toBe(current);
     fs.writeFileSync(legacy, "original");
     expect(defaultDatabasePath(dir)).toBe(legacy);
+    fs.writeFileSync(previous, "previous");
+    expect(defaultDatabasePath(dir)).toBe(previous);
     fs.writeFileSync(current, "new");
     expect(defaultDatabasePath(dir)).toBe(current);
+    expect(fs.readFileSync(previous, "utf8")).toBe("previous");
     expect(fs.readFileSync(legacy, "utf8")).toBe("original");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
-describe("@chalkaloud/server LessonStore", () => {
+describe("@chalkai-physics/server LessonStore", () => {
   it("isolates cache keys by studentLevel for the same problem", () => {
     const basicHash = computeProblemHash("质量 2kg 物块静止在 30° 斜面上", "senior", "problem", "basic");
     const stdHash = computeProblemHash("质量 2kg 物块静止在 30° 斜面上", "senior", "problem", "standard");

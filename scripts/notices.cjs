@@ -63,7 +63,7 @@ function collectNotices() {
     seen.add(dir);
     const pkg = JSON.parse(read(dir, "package.json"));
     const id = pkg.name + "@" + pkg.version;
-    if (!pkg.name.startsWith("@chalkaloud/")) {
+    if (!pkg.name.startsWith("@chalkai-physics/")) {
       const files = fs.readdirSync(dir, { withFileTypes: true })
         .filter(f => f.isFile() && noticeFile.test(f.name)).map(f => f.name).sort();
       const text = files.map(file => read(dir, file)).join("\n\n") || embeddedNotice(dir, pkg);

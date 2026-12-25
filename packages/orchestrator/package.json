@@ -1,5 +1,5 @@
 {
-  "name": "@chalkaloud/orchestrator",
+  "name": "@chalkai-physics/orchestrator",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chalkaloud/board-engine": "workspace:*",
-    "@chalkaloud/dsl": "workspace:*",
+    "@chalkai-physics/board-engine": "workspace:*",
+    "@chalkai-physics/dsl": "workspace:*",
     "mathjs": "^14.2.1",
     "openai": "^4.85.0",
     "zod": "^3.24.2"

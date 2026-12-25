@@ -1,4 +1,4 @@
-import { estimateStepTiming, parseCues, type StepTiming, type WordTiming } from "@chalkaloud/dsl";
+import { estimateStepTiming, parseCues, type StepTiming, type WordTiming } from "@chalkai-physics/dsl";
 
 export interface RawTtsWord {
   word: string;

@@ -2,7 +2,7 @@ FROM node:24-bookworm-slim AS build
 WORKDIR /build
 COPY . .
 RUN node scripts/start.mjs --build && node scripts/package.mjs --reuse-web --container \
-    && mv dist/ChalkAloud-linux-* /local-app
+    && mv dist/chalkai-physics-linux-* /local-app
 
 FROM node:24-bookworm-slim
 WORKDIR /app

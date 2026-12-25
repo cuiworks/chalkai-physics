@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { validateLesson, type Vec2 } from "@chalkaloud/dsl";
+import { validateLesson, type Vec2 } from "@chalkai-physics/dsl";
 import {
   FigureRegistry,
   compileTimelinePlan,
@@ -17,14 +17,14 @@ import {
   solveScene,
   resolveSinglePlugin,
   renderLatexToSvg,
-} from "@chalkaloud/board-engine";
-import { corePack } from "@chalkaloud/pack-core";
-import { mechanicsPack } from "@chalkaloud/pack-mechanics";
-import { kinematicsPack } from "@chalkaloud/pack-kinematics";
-import { electricityPack } from "@chalkaloud/pack-electricity";
-import { electromagnetismPack } from "@chalkaloud/pack-electromagnetism";
-import { opticsPack } from "@chalkaloud/pack-optics";
-import { thermalWavesPack } from "@chalkaloud/pack-thermal-waves";
+} from "@chalkai-physics/board-engine";
+import { corePack } from "@chalkai-physics/pack-core";
+import { mechanicsPack } from "@chalkai-physics/pack-mechanics";
+import { kinematicsPack } from "@chalkai-physics/pack-kinematics";
+import { electricityPack } from "@chalkai-physics/pack-electricity";
+import { electromagnetismPack } from "@chalkai-physics/pack-electromagnetism";
+import { opticsPack } from "@chalkai-physics/pack-optics";
+import { thermalWavesPack } from "@chalkai-physics/pack-thermal-waves";
 
 function makeRegistry() {
   return new FigureRegistry()

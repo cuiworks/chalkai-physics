@@ -1,5 +1,5 @@
 {
-  "name": "@chalkaloud/board-engine",
+  "name": "@chalkai-physics/board-engine",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chalkaloud/dsl": "workspace:*",
+    "@chalkai-physics/dsl": "workspace:*",
     "gsap": "^3.12.7",
     "mathjax-full": "^3.2.2",
     "roughjs": "^4.6.6",

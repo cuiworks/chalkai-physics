@@ -5,9 +5,9 @@ import {
   type Lesson,
   type Phase,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import { renderLatexToSvg, scopeSvgIds, type ThemeName } from "@chalkaloud/board-engine";
-import type { VerificationResult } from "@chalkaloud/orchestrator";
+} from "@chalkai-physics/dsl";
+import { renderLatexToSvg, scopeSvgIds, type ThemeName } from "@chalkai-physics/board-engine";
+import type { VerificationResult } from "@chalkai-physics/orchestrator";
 import { FONT_LINK_TAGS } from "./fonts.js";
 
 const PHASE_LABELS: Record<Phase, string> = {

@@ -3,8 +3,8 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { loadLlmConfig, OpenAiLlmClient } from "@chalkaloud/orchestrator";
-import { loadVolcSpeechConfig, DoubaoTtsClient } from "@chalkaloud/volc";
+import { loadLlmConfig, OpenAiLlmClient } from "@chalkai-physics/orchestrator";
+import { loadVolcSpeechConfig, DoubaoTtsClient } from "@chalkai-physics/volc";
 
 const loopback = /^(?:localhost|127\.0\.0\.1|\[::1\])$/i;
 const model = z.string().trim().max(200);

@@ -1,4 +1,4 @@
-import type { Lesson, Phase } from "@chalkaloud/dsl";
+import type { Lesson, Phase } from "@chalkai-physics/dsl";
 import inclineStatic from "../../../../examples/lessons/incline-static.json";
 import inclineSlide from "../../../../examples/lessons/incline-slide.json";
 import pulleyConnected from "../../../../examples/lessons/pulley-connected.json";

@@ -1,4 +1,4 @@
-import type { StyleColor } from "@chalkaloud/dsl";
+import type { StyleColor } from "@chalkai-physics/dsl";
 
 export type ThemeName = "whiteboard" | "blackboard" | "textbook";
 

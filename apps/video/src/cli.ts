@@ -11,12 +11,12 @@ import {
   type Grade,
   type LessonMode,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import type { ThemeName } from "@chalkaloud/board-engine";
-import { OpenAiLlmClient } from "@chalkaloud/orchestrator";
-import { DoubaoTtsClient } from "@chalkaloud/volc";
-import { defaultDatabasePath, LessonStore } from "@chalkaloud/server/store";
-import { LessonJobManager } from "@chalkaloud/server/jobs";
+} from "@chalkai-physics/dsl";
+import type { ThemeName } from "@chalkai-physics/board-engine";
+import { OpenAiLlmClient } from "@chalkai-physics/orchestrator";
+import { DoubaoTtsClient } from "@chalkai-physics/volc";
+import { defaultDatabasePath, LessonStore } from "@chalkai-physics/server/store";
+import { LessonJobManager } from "@chalkai-physics/server/jobs";
 import {
   createFullRegistry,
   generateOrLoadLesson,
@@ -121,7 +121,7 @@ function createStore(): LessonStore {
 
 function printHelp(): void {
   console.log(`
-ChalkAloud 视频导出 & 批量内容生产工具
+ChalkAI Physics 视频导出 & 批量内容生产工具
 
 用法:
   pnpm video list
@@ -146,7 +146,7 @@ ChalkAloud 视频导出 & 批量内容生产工具
   --fps <number>                       帧率，默认 30
   --workers <number>                   并行渲染页数，默认 min(3, CPU核数)
   --tail-ms <number>                   结尾画面停留毫秒数，默认 1500
-  --brand <name>                       顶部账号名，默认 "ChalkAloud"
+  --brand <name>                       顶部账号名，默认 "ChalkAI Physics"
   --tag <text>                         顶部右侧标签（默认自动生成，如 "高中物理 · 力学"）
   --cta <text>                         底部引导语，默认 "关注我，每天一道物理题"
   --bgm <path>                         可选背景音乐文件（自动循环+低音量+淡入淡出）
@@ -175,7 +175,7 @@ function commonExportConfig(flags: Record<string, string | boolean>) {
     tailMs: Math.max(0, numFlag(flags, "tail-ms", 1500)),
     showSubtitles: boolFlag(flags, "subtitles", true),
     brand: {
-      name: strFlag(flags, "brand", process.env.VIDEO_BRAND_NAME || "ChalkAloud")!,
+      name: strFlag(flags, "brand", process.env.VIDEO_BRAND_NAME || "ChalkAI Physics")!,
       tag: strFlag(flags, "tag", "")!,
       cta: strFlag(flags, "cta", process.env.VIDEO_BRAND_CTA || "关注我，每天一道物理题")!,
     },

@@ -4,11 +4,11 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import type { WebSocket } from "@fastify/websocket";
-import { DEFAULT_BOARD_LAYOUT, type Step } from "@chalkaloud/dsl";
-import { FigureRegistry } from "@chalkaloud/board-engine";
-import { corePack } from "@chalkaloud/pack-core";
-import type { LlmClient } from "@chalkaloud/orchestrator";
-import type { DoubaoTtsClient, SynthesizedStepResult } from "@chalkaloud/volc";
+import { DEFAULT_BOARD_LAYOUT, type Step } from "@chalkai-physics/dsl";
+import { FigureRegistry } from "@chalkai-physics/board-engine";
+import { corePack } from "@chalkai-physics/pack-core";
+import type { LlmClient } from "@chalkai-physics/orchestrator";
+import type { DoubaoTtsClient, SynthesizedStepResult } from "@chalkai-physics/volc";
 import { LessonJobManager } from "./jobs.js";
 import { loadBuiltinSamples } from "./samples.js";
 import { attachWsSession } from "./session.js";
@@ -101,7 +101,7 @@ function createDeferred<T = void>() {
   return { promise, resolve };
 }
 
-describe("@chalkaloud/server LessonJobManager & refresh recovery", () => {
+describe("@chalkai-physics/server LessonJobManager & refresh recovery", () => {
   it("keeps generating remaining steps & audio after WS closes and re-attaches cleanly on refresh", async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pt-jobs-refresh-"));
     const store = new LessonStore(path.join(tmpDir, "test.db"), path.join(tmpDir, "audio"));

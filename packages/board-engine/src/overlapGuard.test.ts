@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import type { Step } from "@chalkaloud/dsl";
+import type { Step } from "@chalkai-physics/dsl";
 import { FigureRegistry } from "./registry.js";
 import {
   bboxOverlapRatio,

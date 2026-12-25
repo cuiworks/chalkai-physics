@@ -7,8 +7,8 @@ import type {
   Step,
   StepTiming,
   StyleColor,
-} from "@chalkaloud/dsl";
-import { estimateStepTiming } from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
+import { estimateStepTiming } from "@chalkai-physics/dsl";
 import { lerp } from "./math.js";
 import { computeWorldTransform, RegionLayouter, regionToScreen, type WorldTransform } from "./layout.js";
 import { FigureRegistry } from "./registry.js";

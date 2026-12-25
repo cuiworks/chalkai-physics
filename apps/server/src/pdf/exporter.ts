@@ -1,5 +1,5 @@
-import type { Lesson } from "@chalkaloud/dsl";
-import type { ThemeName } from "@chalkaloud/board-engine";
+import type { Lesson } from "@chalkai-physics/dsl";
+import type { ThemeName } from "@chalkai-physics/board-engine";
 import type { LessonStore, StoredLesson } from "../store.js";
 import { getPdfBoardBundle } from "./bundle.js";
 import { getPdfBrowser } from "./chromium.js";
@@ -124,7 +124,7 @@ export async function exportLessonPdf(
         <span>${headerTitle}</span>
       </div>`,
       footerTemplate: `<div style="width:100%;padding:0 13mm;font-size:8px;color:#8c989e;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;display:flex;justify-content:space-between;">
-        <span>ChalkAloud · 完整推导过程</span>
+        <span>ChalkAI Physics · 完整推导过程</span>
         <span>第 <span class="pageNumber"></span> / <span class="totalPages"></span> 页</span>
       </div>`,
     });

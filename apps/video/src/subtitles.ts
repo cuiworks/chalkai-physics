@@ -1,4 +1,4 @@
-import type { StepTiming } from "@chalkaloud/dsl";
+import type { StepTiming } from "@chalkai-physics/dsl";
 
 export interface SubtitleCue {
   startMs: number;

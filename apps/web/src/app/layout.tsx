@@ -10,8 +10,8 @@ import "@fontsource/noto-sans-sc/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ChalkAloud · 边画边讲的 AI 物理白板",
-  description: "在本机打开 ChalkAloud，跟着语音看受力图、光路和公式一步步画出来。随时暂停，点选图形追问。",
+  title: "ChalkAI Physics · AI 物理板书老师",
+  description: "在本机打开 ChalkAI Physics，跟着语音看受力图、光路和公式一步步画出来。随时暂停，点选图形追问。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LocalSettingsProvider>
           <header className="sticky top-0 z-30 border-b border-[#dce1e1] bg-[#faf9f5]/92 backdrop-blur-md">
             <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-              <Link href="/" className="group flex items-center gap-2.5 text-[#16262e]">
+              <Link href="/" className="group flex items-center gap-2 sm:gap-2.5 text-[#16262e]">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#16262e]/15 bg-[#16262e] text-[#faf9f5] shadow-xs transition group-hover:bg-[#1b4d7e]">
                   <svg
                     width="18"
@@ -35,11 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </svg>
                 </span>
                 <span className="flex items-baseline gap-2">
-                  <span className="font-academic text-lg font-semibold tracking-wide text-[#16262e]">
-                    ChalkAloud
+                  <span className="font-academic text-base font-semibold whitespace-nowrap text-[#16262e] max-[360px]:text-sm sm:text-lg sm:tracking-wide">
+                    ChalkAI Physics
                   </span>
-                  <span className="hidden text-xs text-[#7b888e] sm:inline">
-                    会说话的粉笔
+                  <span className="hidden text-xs text-[#7b888e] md:inline">
+                    AI 物理板书老师
                   </span>
                 </span>
               </Link>

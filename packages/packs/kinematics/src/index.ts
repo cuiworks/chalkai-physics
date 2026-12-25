@@ -1,4 +1,4 @@
-import type { FigurePlugin } from "@chalkaloud/board-engine";
+import type { FigurePlugin } from "@chalkai-physics/board-engine";
 import { trajectoryPlugin, strobePlugin, velocityVectorPlugin } from "./projectile.js";
 import { graphPlugin } from "./graph.js";
 import { circularMotionPlugin, orbitPlugin } from "./circular.js";

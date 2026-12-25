@@ -1,4 +1,4 @@
-import type { BoardLayout, Rect, RegionName, Vec2 } from "@chalkaloud/dsl";
+import type { BoardLayout, Rect, RegionName, Vec2 } from "@chalkai-physics/dsl";
 import {
   bboxCenter,
   bboxOverlaps,

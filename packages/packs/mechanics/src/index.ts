@@ -1,4 +1,4 @@
-import type { FigurePlugin } from "@chalkaloud/board-engine";
+import type { FigurePlugin } from "@chalkai-physics/board-engine";
 import { groundPlugin, wallPlugin, ceilingPlugin, inclinePlugin } from "./surfaces.js";
 import { blockPlugin, ballPlugin, leverPlugin, cartPlugin } from "./bodies.js";
 import { pulleyPlugin, ropePlugin, springPlugin } from "./connectors.js";

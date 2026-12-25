@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, Vec2Schema, type StyleColor, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   bboxFromPoints,
@@ -9,8 +9,8 @@ import {
   type Anchor,
   type DrawPart,
   type FigurePlugin,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts, buildHatchParts } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts, buildHatchParts } from "@chalkai-physics/pack-core";
 
 export const cylinderPistonPlugin: FigurePlugin = {
   type: "tw.cylinderPiston",

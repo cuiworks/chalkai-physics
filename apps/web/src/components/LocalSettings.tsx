@@ -110,7 +110,7 @@ function SettingsDialog(props: DialogProps) {
       {props.profile ? <SettingsForm {...props} profile={props.profile} /> : (
         <div className="p-6">
           {props.profile === undefined ? "正在读取本机设置…" : (
-            <>本地服务未连接，请重新启动 ChalkAloud。
+            <>本地服务未连接，请重新启动 ChalkAI Physics。
               <button className="ml-2 text-[#1b4d7e] underline" onClick={props.retry}>重试</button>
             </>
           )}

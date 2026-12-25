@@ -10,7 +10,7 @@ const web = path.resolve("apps/web/local-web");
 const bundled = fs.existsSync("apps/server/src/index.mjs");
 const next = path.resolve("apps/web/node_modules/next/dist/bin/next");
 const hasDeps = () => fs.existsSync(next) && fs.existsSync("node_modules/tsx") &&
-  fs.existsSync("apps/server/node_modules/fastify") && fs.existsSync("node_modules/@chalkaloud/dsl");
+  fs.existsSync("apps/server/node_modules/fastify") && fs.existsSync("node_modules/@chalkai-physics/dsl");
 const flags = new Set(process.argv.slice(2));
 
 function run(bin, args, options = {}) {
@@ -67,7 +67,7 @@ async function main() {
   }
   await import("node:sqlite");
   if (flags.has("--doctor")) {
-    console.log("ChalkAloud · Node.js " + process.versions.node + " · SQLite 可用");
+    console.log("ChalkAI Physics · Node.js " + process.versions.node + " · SQLite 可用");
     console.log("依赖", bundled || hasDeps() ? "就绪" : "首次启动时安装");
     console.log("本地网页", fs.existsSync(path.join(web, "index.html")) ? "就绪" : "首次启动时构建");
     console.log("示范课", fs.readdirSync("examples/lessons").filter(f => f.endsWith(".json")).length);
@@ -104,7 +104,7 @@ async function main() {
   child.on("message", msg => {
     if (!msg.ready) return;
     const url = "http://127.0.0.1:" + port;
-    console.log("ChalkAloud 已启动，请保留此窗口，按 Ctrl+C 停止服务。");
+    console.log("ChalkAI Physics 已启动，请保留此窗口，按 Ctrl+C 停止服务。");
     process.send?.({ ready: true, url });
     if (!flags.has("--no-open") && !process.env.PT_NO_OPEN) openBrowser(url);
   });

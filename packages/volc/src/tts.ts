@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { parseCues, type Step, type StepTiming } from "@chalkaloud/dsl";
+import { parseCues, type Step, type StepTiming } from "@chalkai-physics/dsl";
 import { alignCuesToWords, type RawTtsWord } from "./align.js";
 import { loadVolcSpeechConfig, type VolcSpeechConfig } from "./config.js";
 import { parseMp3DurationMs } from "./mp3.js";
@@ -241,7 +241,7 @@ export class DoubaoTtsClient {
 
     const requestId = randomUUID();
     const payload = {
-      user: { uid: "chalkaloud" },
+      user: { uid: "chalkai-physics" },
       req_params: {
         text: plainText,
         speaker: this.config.tts.speaker,

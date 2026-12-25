@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleColorSchema, type StyleColor, type Vec2 } from "@chalkaloud/dsl";
+import { StyleColorSchema, type StyleColor, type Vec2 } from "@chalkai-physics/dsl";
 import {
   add,
   angleOf,
@@ -15,8 +15,8 @@ import {
   type DrawPart,
   type FigurePlugin,
   type SceneCtx,
-} from "@chalkaloud/board-engine";
-import { buildArrowParts, buildRightAnglePart } from "@chalkaloud/pack-core";
+} from "@chalkai-physics/board-engine";
+import { buildArrowParts, buildRightAnglePart } from "@chalkai-physics/pack-core";
 
 const ForceKindSchema = z.enum([
   "gravity",

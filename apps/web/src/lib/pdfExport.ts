@@ -1,4 +1,4 @@
-import type { ThemeName } from "@chalkaloud/board-engine";
+import type { ThemeName } from "@chalkai-physics/board-engine";
 import { getServerHttpUrl } from "./serverEndpoints";
 
 function extractFilenameFromHeader(header: string | null): string | null {

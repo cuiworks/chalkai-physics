@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 
-export const metadata = { title: "开源许可 · ChalkAloud" };
+export const metadata = { title: "开源许可 · ChalkAI Physics" };
 
 const documents = [
   ["项目声明", "NOTICE"],
@@ -18,7 +18,7 @@ export default function LicensesPage() {
       <Link href="/" className="text-sm text-[#1b4d7e] hover:underline">← 返回首页</Link>
       <h1 className="font-academic mt-6 text-3xl font-semibold">开源许可</h1>
       <p className="mt-4 leading-7 text-[#526066]">
-        ChalkAloud 的自有代码、文档和原创示范课采用 Apache License 2.0。
+        ChalkAI Physics 的自有代码、文档和原创示范课采用 Apache License 2.0。
         本地上传的题目和生成的讲解不会自动采用该许可。第三方软件和字体各有授权条款。
       </p>
       <div className="mt-8 divide-y divide-[#dce1e1] border-y border-[#dce1e1]">

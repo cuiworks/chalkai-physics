@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import Fastify from "fastify";
 import { afterEach, describe, expect, it } from "vitest";
-import { loadLlmConfig } from "@chalkaloud/orchestrator";
+import { loadLlmConfig } from "@chalkai-physics/orchestrator";
 import { LocalSettings, installLocalRoutes } from "./settings.js";
 
 const dirs: string[] = [];

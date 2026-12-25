@@ -15,7 +15,7 @@ import {
   ChevronRight,
   Check,
 } from "lucide-react";
-import type { TimelinePlan } from "@chalkaloud/board-engine";
+import type { TimelinePlan } from "@chalkai-physics/board-engine";
 import { PHASE_LABELS } from "@/lib/sampleLessons";
 import { SegmentedTimeline, type TimelineStepMeta } from "./SegmentedTimeline";
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { z } from "zod";
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
-import { FigureRegistry, type FigurePlugin } from "@chalkaloud/board-engine";
+import { FigureRegistry, type FigurePlugin } from "@chalkai-physics/board-engine";
 import {
   buildThinkingParams,
   LessonOrchestrator,
@@ -26,7 +26,7 @@ const stubInclinePlugin: FigurePlugin = {
   parts: () => [],
 };
 
-describe("@chalkaloud/orchestrator", () => {
+describe("@chalkai-physics/orchestrator", () => {
   it("parses chunked NDJSON with markdown fences cleanly", () => {
     const parser = new NdjsonStreamParser();
     const out1 = parser.push('```ndjson\n{"id":"s1","a":1}\n{"id":');

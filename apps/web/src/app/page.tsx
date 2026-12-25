@@ -12,8 +12,8 @@ export default function HomePage() {
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Academic Headline + Problem Composer */}
             <div className="lg:col-span-7">
-              <h1 className="font-academic text-3xl leading-[1.22] font-semibold tracking-tight text-[#16262e] sm:text-4xl lg:text-[42px]">
-                边画边讲，一步步看懂物理
+              <h1 className="font-academic text-3xl leading-[1.22] font-semibold tracking-tight text-balance text-[#16262e] sm:text-4xl lg:text-[34px] xl:text-[42px]">
+                边画边讲，让物理看得懂、听得明。
               </h1>
               <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#526066] sm:text-base">
                 先看一节示范微课，或连接模型后输入题目、粘贴截图。跟着板书看受力图、光路和公式推导，点选图中对象就能追问。
@@ -69,7 +69,7 @@ export default function HomePage() {
       {/* Understated Academic Footer */}
       <footer className="border-t border-[#dce1e1] bg-white/70">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-[#7b888e] sm:px-6">
-          <span>ChalkAloud · 边画边讲的 AI 物理白板</span>
+          <span>ChalkAI Physics · AI 物理板书老师</span>
           <div className="flex items-center gap-4">
             <Link href="/lesson/incline-static-01" className="hover:text-[#16262e]">
               示范微课

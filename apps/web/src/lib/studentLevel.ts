@@ -2,7 +2,7 @@ import {
   STUDENT_LEVEL_META,
   StudentLevelSchema,
   type StudentLevel,
-} from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
 
 export const STUDENT_LEVEL_STORAGE_KEY = "pt_student_level";
 

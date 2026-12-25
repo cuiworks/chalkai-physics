@@ -7,7 +7,7 @@ import {
   parseTtsJsonChunks,
 } from "./index.js";
 
-describe("@chalkaloud/volc", () => {
+describe("@chalkai-physics/volc", () => {
   it("aligns cues accurately against TTS word timestamps", () => {
     const say = "画一个斜面，[[c1]]倾角是30°，[[c2]]再放物块。";
     const words = [

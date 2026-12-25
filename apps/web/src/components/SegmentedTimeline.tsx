@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import type { Step, Phase } from "@chalkaloud/dsl";
-import type { TimelinePlan } from "@chalkaloud/board-engine";
+import type { Step, Phase } from "@chalkai-physics/dsl";
+import type { TimelinePlan } from "@chalkai-physics/board-engine";
 import { PHASE_LABELS } from "@/lib/sampleLessons";
 
 export interface TimelineStepMeta {

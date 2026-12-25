@@ -22,13 +22,13 @@ import {
   type Lesson,
   type LessonUsageMetrics,
   type Step,
-} from "@chalkaloud/dsl";
+} from "@chalkai-physics/dsl";
 import {
   createBoard,
   renderLatexToSvg,
   THEMES,
   type ThemeName,
-} from "@chalkaloud/board-engine";
+} from "@chalkai-physics/board-engine";
 import { getRegistry } from "@/lib/registry";
 import { PHASE_LABELS, SAMPLE_LESSONS } from "@/lib/sampleLessons";
 import { ALLOW_THEME_SWITCH, LOCKED_BOARD_THEME } from "@/lib/themeConfig";

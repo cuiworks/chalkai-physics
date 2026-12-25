@@ -9,14 +9,14 @@ import {
   type StageUsageEntry,
   type Step,
   type StudentLevel,
-} from "@chalkaloud/dsl";
-import type { FigureRegistry } from "@chalkaloud/board-engine";
+} from "@chalkai-physics/dsl";
+import type { FigureRegistry } from "@chalkai-physics/board-engine";
 import {
   LessonOrchestrator,
   type LlmClient,
   type VerificationResult,
-} from "@chalkaloud/orchestrator";
-import type { DoubaoTtsClient } from "@chalkaloud/volc";
+} from "@chalkai-physics/orchestrator";
+import type { DoubaoTtsClient } from "@chalkai-physics/volc";
 import type { LessonStore, StoredLesson, StoredStep } from "./store.js";
 
 export interface JobStepEntry extends StoredStep {

@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
-import { DoubaoTtsClient } from "@chalkaloud/volc";
+import { DoubaoTtsClient } from "@chalkai-physics/volc";
 import { stepNeedsAudio } from "./jobs.js";
 import { ensureBuiltinSampleInStore, loadBuiltinSamples } from "./samples.js";
 import { defaultDatabasePath, LessonStore, type StoredStep } from "./store.js";
